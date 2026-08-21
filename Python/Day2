@@ -1,0 +1,44 @@
+1. What is the difference between Python Arrays and Lists?
+
+List: Can store different data types and is built-in.
+Array: Usually stores elements of the same data type and is more memory-efficient for numerical data.
+
+2. What is a Set?
+A set is an unordered collection of unique elements.
+Example: {1, 2, 3}
+
+3. What is a Frozen Set?
+A frozenset is an immutable set, meaning its elements cannot be added or removed.
+Example: frozenset([1, 2, 3])
+
+4. What is Byte?
+A byte is an immutable sequence of integers from 0 to 255, used to store binary data.
+Example: b"Hello"
+
+5. Difference between Set and Frozen Set?
+
+   Set	                 |       Frozen Set
+Mutable                  |       Immutable
+Can add/remove elements  |  	Cannot add/remove
+Not hashable	         |       Hashable
+Cannot be dictionary key |	  Can be dictionary key
+
+6. Why are variables not declared in Python?
+Python is dynamically typed, so we don't need to specify the data type while creating a variable.
+Example: x = 10
+
+7. What is a Sequence?
+A sequence is an ordered collection where elements can be accessed using an index.
+Examples: List, Tuple, String, Range
+
+8. What is Mapping?
+A mapping stores data as key-value pairs.
+Example: {"name": "Aditya", "age": 25}
+
+9. What is a Dictionary?
+A dictionary is a mutable mapping that stores data in key-value pairs.
+Example: {"name": "Aditya", "age": 25}
+
+10. What is Range?
+range() generates a sequence of numbers, commonly used in loops.
+Example: range(1, 5) → 1, 2, 3, 4
