@@ -1,0 +1,153 @@
+
+Q1. What is Python?
+Answer:
+Python is a high-level, interpreted, dynamically typed, general-purpose programming language. It is widely used in Data Engineering, AI, ML, automation, and web development.
+
+Example:
+
+name = "Aditya"
+print(name)
+
+Q2. Python is an interpreted language. Explain.
+Answer:
+Python code is executed by the Python interpreter. In CPython, source code is first converted into bytecode, which is then executed by the Python Virtual Machine (PVM).
+
+Flow:
+
+.py → Bytecode → PVM → Output
+
+
+Q3. Difference between List and Tuple?
+Answer:
+The main difference is mutability.
+
+List	Tuple
+Mutable	Immutable
+[ ]	( )
+Can be modified	Cannot be modified
+Example:
+
+my_list = [1, 2, 3]
+my_list[0] = 10
+
+
+my_tuple = (1, 2, 3)
+# my_tuple[0] = 10  # Error
+
+
+Q4. What is PEP 8?
+Answer:
+PEP 8 is the official Python style guide. It provides rules for writing clean, readable, and consistent code.
+
+Example:
+
+# Good
+name = "Aditya"
+
+
+# Bad
+name="Aditya"
+
+
+Q5. What are the key features of Python?
+Answer:
+Easy to learn and readable
+Interpreted
+Dynamically typed
+Object-oriented
+Platform independent
+Open source
+Large standard library
+Automatic memory management
+
+Example:
+x = 10
+x = "Python"  # Dynamic typing
+
+
+Q6. How is Memory managed in Python?
+Answer:
+Python manages memory automatically using:
+
+Reference counting
+Garbage collection
+Python's private heap
+
+Example:
+
+x = [1, 2, 3]
+y = x
+
+del x
+
+The object still exists because y refers to it.
+
+
+Q7. What is PYTHONPATH?
+Answer:
+PYTHONPATH is an environment variable that tells Python where to search for modules and packages.
+
+Example:
+
+import sys
+print(sys.path)
+
+sys.path shows the directories Python searches for imports.
+
+Q8. What are Python Modules?
+Answer:
+A module is a Python .py file containing reusable code, such as functions, classes, and variables.
+
+Example:
+
+---calculator.py---
+def add(a, b):
+    return a + b
+
+---main.py---
+import calculator
+
+print(calculator.add(10, 20))
+
+Output:30
+
+
+
+Q9. What are Python Namespaces?
+Answer:
+A namespace is a mapping between names and objects.
+
+Python mainly has:
+
+Local
+Enclosing
+Global
+Built-in
+
+This is called the LEGB rule.
+
+Example:
+
+x = 10  # Global
+
+def test():
+    x = 20  # Local
+    print(x)
+
+test()
+
+Output:20
+
+
+Q10. What is Garbage Collector?
+Answer:
+Garbage Collector automatically removes objects that are no longer needed, helping free memory.
+
+Python uses reference counting + cyclic garbage collection.
+
+Example:
+
+x = [1, 2, 3]
+del x
+
+Once the object is no longer referenced, its memory can be reclaimed
