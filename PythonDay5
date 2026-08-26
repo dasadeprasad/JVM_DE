@@ -1,0 +1,123 @@
+1. How do you add a list of elements to a set?
+We can use the update() function to add multiple elements from a list into a set.
+It adds all the elements of the list to the set. Since a set does not allow duplicate values, duplicate elements are ignored.
+Example:
+main_set = set('abc')
+list_set = ['d', 'e', 'f']
+main_set.update(list_set)
+print(main_set)
+Output:
+{'a', 'b', 'c', 'd', 'e', 'f'}
+So, we use update() when we want to add multiple elements to a set at once.
+
+2. How do you return a new set of identical items from two sets?
+We can use the copy() function to create a new set containing the same elements as another set.
+If we write:
+b = a
+both variables point to the same set. So, changes made using b will also affect a.
+To create a separate set, we use:
+b = a.copy()
+Example:
+a = {1, 2, 3}
+b = a
+b.add(4)
+print(a)
+c = a.copy()
+c.add(5)
+print(a)
+Output:
+{1, 2, 3, 4}
+{1, 2, 3, 4}
+Here, b refers to the same set as a, but c is a separate copy.
+So, copy() creates a new set with the same elements.
+
+3. How do you get only unique items from two sets?
+We use union to combine two sets and get all the unique elements from both sets.
+The union operator is |.
+Example:
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6, 7, 8}
+c = a | b
+print(c)
+Output:
+{1, 2, 3, 4, 5, 6, 7, 8}
+Here, 3 and 4 are present in both sets, but they appear only once because sets do not contain duplicate values.
+So, union returns all unique elements from both sets.
+
+4. How do you update the first set with items that don't exist in the second set?
+We use the difference_update() function.
+It removes the elements from the first set that are also present in the second set.
+Example:
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6, 7, 8}
+a.difference_update(b)
+print(a)
+Output:
+{1, 2}
+Here, 3 and 4 are common in both sets, so they are removed from a.
+The elements 1 and 2 are not present in b, so they remain in a.
+So, difference_update() updates the first set by removing elements that are present in the second set.
+
+5. How do you remove all items from a set at once?
+We use the clear() function.
+It removes all the elements from a set and makes it an empty set.
+Example:
+a = {1, 2, 3, 4}
+a.clear()
+print(a)
+Output:
+set()
+So, clear() is used to remove all elements from a set at once.
+
+6. How do you return a set of elements present in Set A or B, but not both?
+We use symmetric_difference().
+It returns the elements that are present in either set but are not common to both sets.
+Example:
+a = {1, 2, 3, 4, 5, 6}
+b = {4, 5, 6, 7, 8, 9, 10}
+c = a.symmetric_difference(b)
+print(c)
+Output:
+{1, 2, 3, 7, 8, 9, 10}
+Here, 4, 5, and 6 are common in both sets, so they are removed.
+So, symmetric difference returns elements that are present in one set but not in both.
+
+7. How do you check if two sets have any elements in common?
+We use intersection to find the common elements between two sets.
+The intersection operator is &.
+Example:
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+print(a & b)
+Output:
+{3, 4}
+Here, 3 and 4 are present in both sets, so they are the common elements.
+So, intersection is used to find the common elements between two sets.
+
+8. How do you update set1 by adding items from set2, except common items?
+We can add the elements that are present in set2 but not in set1.
+We can use set difference for this.
+Example:
+set1 = {1, 2, 3, 4}
+set2 = {3, 4, 5, 6}
+set1.update(set2 - set1)
+print(set1)
+Output:
+{1, 2, 3, 4, 5, 6}
+Here, 3 and 4 are already common, so only 5 and 6 are added to set1.
+So, we add only the elements from set2 that are not already present in set1.
+
+9. How do you remove items from set1 that are not common to both set1 and set2?
+We use the intersection() function.
+It keeps only the elements that are common in both sets.
+Example:
+set_1 = {1, 2, 3, 4, 5, 6, 7}
+set_2 = {3, 4, 5, 6, 7, 8, 9, 10}
+set1 = set_1.intersection(set_2)
+print(set1)
+Output:
+{3, 4, 5, 6, 7}
+Here, 1 and 2 are not present in set_2, so they are removed.
+The common elements 3, 4, 5, 6, 7 remain.
+So, intersection() returns only the common elements of both sets.
+
