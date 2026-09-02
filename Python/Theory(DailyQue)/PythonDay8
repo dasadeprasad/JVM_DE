@@ -1,0 +1,108 @@
+
+# 1.python syntax
+
+print("jvm : module - Python")
+
+#output:
+#jvm : module - Python
+
+# 2.python comments
+
+# comment is line of code neglected by interpreter
+
+""" 
+MultiLine comments
+
+"""
+
+
+# 3.python variable
+#3. Python Variable
+
+Name='Prasad Dasade'
+print("Name:",Name)
+
+
+# 4.python datatype
+
+print(type(5))
+print(type(Name))
+print(type(True))
+print(type([1,2,3]))
+print(type((1.1)))
+print(type({1}))
+print(type((4,5)))
+print(type({"Name":"Adityaa"}))
+
+
+# 5.python numbers
+
+a= 10
+b = 10.0
+c = 1j
+
+print(type(a))
+print(type(b))
+print(type(c))
+
+
+# 6.python strings
+
+var = "Aditya Dasade"
+
+print(var[0:6])
+print(var.upper())
+
+name = "Adityaaa"
+print(name)
+
+
+# 7.Python booleans
+
+print(10 > 9 and 9 < 10)
+
+print(10 == 9)
+
+print(bool("Hello"))
+
+print(bool(1))
+
+
+#8. Python Operators
+
+a =10;b=20;c=30
+
+print(b%a)
+print(b/a)
+print(c//a)
+print(a**2)
+a += 10
+print(a)
+
+
+
+#9. Python List
+
+cars=['tata','mahindra','suzuki','VW']
+print("Cars:",cars)
+print(cars[1])
+
+cars[1]='skoda'
+cars.append('Fiat')
+cars.remove('VW')
+print(cars)
+
+
+#Pyton Tuple
+
+cars=('tata','mahindra','suzuki','VW')
+print("Cars:",cars)
+print(cars[1])
+print("Length:",len(cars))
+#cars[1]='skoda'
+a=cars[1:3]
+b=cars[1:]
+c=cars[:3]
+print(a)
+print(b)
+print(c)

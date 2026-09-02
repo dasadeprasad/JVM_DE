@@ -1,3 +1,4 @@
+#Day7
 #Dictionary -- mutable data structure
 
 
@@ -17,6 +18,7 @@ print(Emp2)
 
 
 #example
+
 dict1={"brand": "Ford",
        "model": "Mustang",
        #"model": "GT",
@@ -39,3 +41,4 @@ x=dict1.keys()
 print(x)
 
 print(len(dict1))
+

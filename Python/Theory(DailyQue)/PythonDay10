@@ -1,0 +1,50 @@
+DAY 10
+
+1.  What is meant by the term OOPs? 
+    OOPs stands for Object-Oriented
+    Programming. It is a programming approach based on objects and
+    classes.
+
+2.  What is the need for OOPs? 
+    OOPs is needed to make programs easy to
+    develop, understand, maintain, and reuse. It helps organize large
+    programs.
+
+3.  What are some major Object-Oriented Programming languages? 
+Some major OOP languages are Python, Java, C++, C#, Ruby, and PHP.
+
+4.  What are some other programming paradigms other than OOPs? 
+    Some other programming paradigms are Procedural Programming, Structured
+    Programming, Functional Programming, and Logic Programming.
+
+5.  What is meant by Structured Programming?
+    Structured Programming is a programming approach that divides a program into small functions or
+    blocks. It mainly uses sequence, selection, and loops to make
+    programs easy to understand.
+
+6.  What are the main features of OOPs? The main features of OOPs are:
+
+-   Encapsulation
+-   Inheritance
+-   Polymorphism
+-   Abstraction
+
+7.  What is Encapsulation?
+     Encapsulation means wrapping data and methods
+    together inside a class. It also helps protect data from direct
+    access.
+
+8.  What is Polymorphism? Polymorphism means “many forms”. 
+    It allows the
+    same method or operation to perform different tasks depending on the
+    object or situation.
+
+9.  What is Abstraction? 
+    Abstraction means hiding unnecessary
+    implementation details and showing only the important information to
+    the user.
+
+10. What is meant by Inheritance? 
+    Inheritance is a feature in which one
+    class can acquire the properties and methods of another class. It
+    helps in code reusability.
