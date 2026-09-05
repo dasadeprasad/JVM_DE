@@ -1,0 +1,230 @@
+DAY 11 – 
+PYTHON OOPs
+
+1. Explain Inheritance with an example?
+
+Inheritance is an OOP concept in which a child class gets the properties and methods of a parent class.
+
+Example:
+class Animal:
+    def eat(self):
+        print("Animal eats")
+
+class Dog(Animal):
+    def bark(self):
+        print("Dog barks")
+
+d = Dog()
+d.eat()
+d.bark()
+
+Output:
+Animal eats
+Dog barks
+
+
+2. What is a copy constructor?
+
+A copy constructor is a constructor used to create a new object by copying the values of another object.
+
+Python does not have a built-in copy constructor like some other languages. We can create one using a parameter.
+
+Example:
+class Student:
+    def __init__(self, other=None):
+        if other:
+            self.name = other.name
+        else:
+            self.name = "Amol"
+
+s1 = Student()
+s2 = Student(s1)
+
+print(s2.name)
+
+Output:
+Amol
+
+
+3. What is a destructor?
+
+A destructor is a special method that is called when an object is destroyed or removed from memory.
+
+In Python, the destructor method is written as __del__().
+
+Example:
+class Student:
+    def __del__(self):
+        print("Object destroyed")
+
+s = Student()
+del s
+
+Output:
+Object destroyed
+
+
+4. What are the various types of inheritance?
+
+The main types of inheritance are:
+
+1. Single Inheritance
+2. Multiple Inheritance
+3. Multilevel Inheritance
+4. Hierarchical Inheritance
+5. Hybrid Inheritance
+
+
+5. What is a subclass?
+
+A subclass is a child class that inherits properties and methods from another class.
+
+Example:
+class Animal:
+    pass
+
+class Dog(Animal):
+    pass
+
+Here, Dog is the subclass of Animal.
+
+
+6. Define a superclass.
+
+A superclass is a parent class whose properties and methods are inherited by another class.
+
+Example:
+class Animal:
+    pass
+
+class Dog(Animal):
+    pass
+
+Here, Animal is the superclass of Dog.
+
+
+7. What is meant by static polymorphism?
+
+Static polymorphism means the method or operation to be performed is determined before the program runs.
+
+It is commonly associated with method overloading.
+
+Example:
+class Calculator:
+    def add(self, a, b, c=0):
+        return a + b + c
+
+c = Calculator()
+print(c.add(10, 20))
+print(c.add(10, 20, 30))
+
+Output:
+30
+60
+
+Note: Python does not support traditional method overloading directly; default arguments or *args are commonly used.
+
+
+8. What is meant by dynamic polymorphism?
+
+Dynamic polymorphism means the method to be executed is determined at runtime.
+
+It is commonly achieved through method overriding.
+
+Example:
+class Animal:
+    def sound(self):
+        print("Animal makes sound")
+
+class Dog(Animal):
+    def sound(self):
+        print("Dog barks")
+
+d = Dog()
+d.sound()
+
+Output:
+Dog barks
+
+
+9. What is the difference between overloading and overriding?
+
+Overloading:
+- Same method name with different parameters.
+- Usually associated with compile-time/static polymorphism.
+- Python does not support traditional method overloading directly.
+
+Overriding:
+- Child class provides a new implementation of a method already defined in the parent class.
+- Associated with runtime/dynamic polymorphism.
+
+Example of overriding:
+class Animal:
+    def sound(self):
+        print("Animal sound")
+
+class Dog(Animal):
+    def sound(self):
+        print("Bark")
+
+d = Dog()
+d.sound()
+
+Output:
+Bark
+
+
+10. What is an abstract class?
+
+An abstract class is a class that cannot normally be instantiated directly and is used as a blueprint for other classes.
+
+In Python, abstract classes can be created using the abc module.
+
+Example:
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+    @abstractmethod
+    def sound(self):
+        pass
+
+class Dog(Animal):
+    def sound(self):
+        print("Bark")
+
+d = Dog()
+d.sound()
+
+Output:
+Bark
+
+
+11. What is an exception?
+
+An exception is an error that occurs during the execution of a program and interrupts its normal flow.
+
+Example:
+a = 10
+b = 0
+print(a / b)
+
+Output:
+ZeroDivisionError
+
+
+12. What is meant by exception handling?
+
+Exception handling is the process of handling runtime errors so that the program does not stop unexpectedly.
+
+Python uses try, except, else, and finally for exception handling.
+
+Example:
+try:
+    a = 10
+    b = 0
+    print(a / b)
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+Output:
+Cannot divide by zero

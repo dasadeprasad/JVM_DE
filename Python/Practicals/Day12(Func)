@@ -1,0 +1,105 @@
+#Day12
+#function
+
+def show(a,b):
+   add=a+b
+   sub=a-b
+   multi=a*b
+   return(add,sub,multi)
+
+x,y,z = show(8,3) 
+print("Addition:",x)
+print("Subtraction:",y)
+print("Multiplication:",z)
+
+
+#Default argument
+def show(a=10,b=20):
+  return(a+b)
+
+res=show()
+print(">>>",res)  
+
+
+#keyword Argument   #####
+
+def show(a,b):
+  return(a-b)
+
+res=show(b=20,a=10)
+print(">>>",res)
+
+
+
+#Positional Argument
+
+def show(a,b):
+  print(a)
+  print(b)
+
+show("JVM",21)
+show(21,"JVM")
+
+
+
+#variable length argument
+
+def add(*numbers):
+  total=0
+  for num in numbers:
+     total=num+total
+     print(" Numbers:",num)
+  return total
+
+print("Addition is:", add(10,20))     
+print("Addition is:", add(10,20,30))
+print("Addition is:", add(10,20,40,50))
+print("Addition is:", add(10,20,60,70))
+
+
+
+#Pgm
+
+def show(*args):
+     print(args)
+show(10)     
+show(90,80)
+show(45,67,90)      
+
+
+
+#Keyword vriable length arg
+
+def stu(**data):
+  print(data)
+
+stu(name="jvm",age=21)
+stu(name="Institute",age=10,city="pune")  
+
+
+
+#variable - global and local
+
+a=10 #Global
+
+def check():
+   a=10 #Local
+   print("Local:",a)
+
+
+check()
+print("Global",a)  
+
+
+#Question
+
+pi=3.14 #Global Variable
+
+def Area_of_circle(rad):
+ 
+ cal=pi*rad*rad
+ print("Area of circle:", cal)
+
+#Function call
+a=float(input("Enter the radius: "))
+Area_of_circle(a)

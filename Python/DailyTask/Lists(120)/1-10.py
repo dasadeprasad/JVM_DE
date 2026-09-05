@@ -72,3 +72,7 @@ print("Enter a list of strings separated by spaces: ")
 b = input().split()  # Split the input string into a list of strings.
 print("Count of strings with length >= 2 and same first and last character:", count_strings(b))
   # Output: 2    
+
+
+
+  
