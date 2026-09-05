@@ -1,0 +1,72 @@
+#Day 14  
+##File Handling
+
+# Writing into file
+
+name=input("Enter your name=")
+with open("FDemo.txt","w") as file:
+  file.write(name)
+
+
+#Append
+with open("FDemo.txt",'a') as file:
+  file.write(" - Data Appending ")
+
+
+
+
+#Opening file
+
+#Read 
+
+try:
+
+ file=open("FDemo.txt",'r')
+ data=file.read()
+ #data=file.read(3)     # read character
+ #data=file.readline()  # ReadLine - line by line
+ #data=file.readlines() # readlines
+ 
+ print(data)
+ file.close()
+
+
+except FileNotFoundError:
+   print("File not found") 
+
+
+
+# Writing data into CSV
+
+import csv
+
+def writedata(filename,data):
+    
+    with open(filename,"w",newline="")as file:
+        writer=csv.writer(file)
+        writer.writerows(data)
+
+data=[["name","age","city"],
+       ["Amit",28,"Pune"],
+      ["JVM",5,"PUNE"],
+      ["JVM",5,"PUNE"],
+      ["Amit","21","Pune"]]
+writedata("JvmPractice.csv",data)
+
+print("data written successfully")
+
+
+
+
+# Reading from CSV
+
+try:
+ 
+ file=open("JvmPractice.csv",'r')
+
+ data=file.read()
+ print(data)
+ file.close()
+
+except FileNotFoundError:
+   print("File not found")
