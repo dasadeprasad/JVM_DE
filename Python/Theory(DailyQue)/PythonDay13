@@ -1,0 +1,148 @@
+#Q1
+# Given two lists, l1 and l2, write a program to create a third list l3 
+# by picking an odd-index element from the list l1 and even index elements 
+# from the list l2.
+
+
+l1 = [3, 6, 9, 12, 15, 18, 21]
+l2 = [4, 8, 12, 16, 20, 24, 28]
+
+l3 = []
+
+# Picking odd-index elements from l1
+for i in range(1, len(l1), 2):
+    l3.append(l1[i])
+
+# Picking even-index elements from l2
+for i in range(0, len(l2), 2):
+    l3.append(l2[i])
+
+print("List l1:", l1)
+print("List l2:", l2)   
+print("List l3:", l3) 
+
+# ------------------OR---------------------
+
+l1 = [3, 6, 9, 12, 15, 18, 21]
+l2 = [4, 8, 12, 16, 20, 24, 28]
+
+odd_index_elements = l1[1::2]  # Odd index elements from l1
+print("List l1:", l1)
+even_index_elements = l2[0::2] # Even index elements from l2
+print("List l2:", l2)
+
+l3 = odd_index_elements + even_index_elements
+
+print("List l3:", l3)
+
+
+
+#Q2
+#Remove and add item in a list
+list1 = [54, 44, 27, 79, 91, 41]
+
+list1.remove(44)  # Remove item 44 from the list
+list1.append(99)  # Add item 99 to the list
+
+print("Updated list:", list1)
+
+
+
+#Q3.
+#Count the occurrence of each element from a list
+
+sample_list = [11, 45, 8, 11, 23, 45, 23, 45, 89]
+
+count = {}  
+
+for element in sample_list:
+    if element in count:
+        count[element]=count[element]+1
+
+    else:
+        count[element]=1
+
+print("Element counts:", count)     
+
+
+#Q4
+# Create a Python set such that it shows the element from both lists in a pair
+
+first_list = [2, 3, 4, 5, 6, 7, 8]
+second_list = [4, 9, 16, 25, 36, 49, 64]
+
+print("First List:", first_list)
+print("Second List:", second_list)
+
+# Create a set of pairs
+X=set(zip(first_list, second_list))
+print("Pairs:", X)
+
+
+#Q5
+#Find the intersection (common) of two sets
+#and remove those elements from the first set
+
+first_set = {23, 42, 65, 57, 78, 83, 29}
+second_set = {57, 83, 29, 67, 73, 43, 48}
+
+print("First Set:", first_set)
+print("Second Set:", second_set)
+
+# Find the intersection of the two sets
+intersection = first_set & second_set
+print("Intersection:", intersection)
+
+# Remove the intersection elements from the first set
+first_set -= intersection
+print("First Set after removing intersection:", first_set)
+
+# Differences
+#difference = first_set - second_set
+#print("Difference:", difference)
+
+
+#Q6. 
+#Remove duplicates from a list and create a tuple
+# and find the minimum and maximum number
+
+sample_list = [87, 45, 41, 65, 94, 41, 99, 94]
+
+# Remove duplicates by converting to a set
+uniqueS=set(sample_list)  
+
+# Convert the set to a tuple
+uniqueT=tuple(uniqueS)  
+
+print("Unique elements:", uniqueS)
+print("Minimum:", min(uniqueT))
+print("Maximum:", max(uniqueT))
+
+#-------Without using min and max functions-------------
+
+sample_list = [87, 45, 41, 65, 94, 41, 99, 94]
+
+print("Original List:", sample_list)
+
+#Remove duplicates by converting to a set
+uniqueS=set(sample_list)  
+
+#Convert the set to a tuple
+uniqueT=tuple(uniqueS)
+
+
+#Initialize min and max with the first element of the tuple
+min= uniqueT[0]
+max= uniqueT[0]
+
+#Loop through the tuple to find min and max manually
+
+for num in sample_list:
+    if num < min:
+        min = num
+
+    if num > max:
+        max = num
+
+print("Minimum number is:", min)
+print("Maximum number is:", max)
