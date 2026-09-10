@@ -26,7 +26,7 @@ else:
         print("Failed")
 
 
-#Day17
+# ----------------- Day17 -----------------------
 
 import logging
 
@@ -78,25 +78,134 @@ logging.warning("something unexpected")#something unexpected but program can con
 logging.error("error occured") #when an error occured
 
 
-
-#
-
-import logging
-logging.basicConfig(level=logging.INFO,format="%(asctime)s-%(levelname)s-%(message)s")
-
-logging.info("normal program ")#normal program execution
-logging.warning("something unexpected")#something unexpected but program can continue
-logging.error("error occured") #when an error occured
-
-
-
 #Handler
 
 import logging
 logger=logging.getLogger("myjvm")
 logger.setLevel(logging.INFO)
-fh=logging.FileHandler("app.log")
+fh=logging.FileHandler("apperror.log")
 logger.addHandler(fh)
-logging.info("normal program ")#normal program execution
-logging.warning("something unexpected")#something unexpected but program can continue
-logging.error("error occured")
+logger.info("normal program ")#normal program execution
+logger.warning("something unexpected")#something unexpected but program can continue
+logger.error("error occured")
+
+
+#Directory Automation
+
+#1.OS
+#2.Pathlib
+#3.
+
+
+#1.OS module
+
+import os
+print(os.getcwd()) #to print cwd
+print(os.listdir()) # to print list of files and directory
+
+if os.path.exists("jvm.csv"):
+   print("File Exists")
+else:
+   print("File does not exists")
+
+
+
+#Single Directory
+
+#os.mkdir("DirCreated")
+print("Directory Created")
+
+#Multiple directories 
+os.makedirs("JVM/DE/Python/mkdir") #Create directory
+
+
+
+#delete/remove file
+
+if os.path.exists("PythonDemo.csv"):
+   os.remove("PythonDemo.csv") #Delete file
+   print("File Deleted")
+else:
+   print("File does not exists")
+
+
+#Folder Delete
+if os.path.exists("PythonDemo.csv"):
+   os.rmdir("JVM") #delete Folder
+
+   print("Folder Deleted")
+else:
+   print("Folder does not exists")
+
+
+
+#2.Pathlib
+
+from pathlib import Path
+path=Path("JVM") #Create path
+
+if path.exists():
+  print("Path Exists")
+else:
+  print("Path not exists")
+
+
+#file 
+
+from pathlib import Path
+path=Path("PythonDemo.csv")
+
+if path.is_file():
+  print("File Exists")
+else:
+  print("File not exists")
+
+
+#Create folder
+
+from pathlib import Path
+fold=Path("DemoFolder")
+print("Folder Create") 
+
+fold.rmdir()
+print("Folder Deleted")
+
+
+#Multiple folders
+
+from pathlib import Path
+fold=Path("DemoFolder/DemoFile/Demo1")
+fold.mkdir(parents=True,exist_ok=True)
+print("Folder Created")
+
+
+#Create and write into file
+
+from pathlib import Path
+
+fold=Path("PythonDemo.txt")
+fold.write_text("Raj\nMohit\nAdityaa")
+print("File Created")
+
+
+#Shutil
+
+import shutil
+#copy data from 1 to another file
+
+#Copy
+shutil.copy("PythonDemo.csv","DemoPython.csv") 
+shutil.copy("PythonDemo.csv","JVM/DE/Python")
+
+print("File Copied")
+
+#move
+#shutil.move("PythonDemo.txt","JVM/DE/Python")
+print("File Moved")
+
+shutil.move("DemoPython.txt","JVM/DE/Python")
+print("File Moved")
+
+
+shutil.move("DemoPython.csv","JVM/DE/Python")
+print("File Moved")

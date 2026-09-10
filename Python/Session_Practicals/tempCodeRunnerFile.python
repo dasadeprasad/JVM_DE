@@ -1,8 +1,0 @@
-import logging
-logger=logging.getLogger("myjvm")
-logger.setLevel(logging.INFO)
-fh=logging.FileHandler("app.log")
-logger.addHandler(fh)
-logging.info("normal program ")#normal program execution
-logging.warning("something unexpected")#something unexpected but program can continue
-logging.error("error occured")
