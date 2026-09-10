@@ -14,7 +14,6 @@ with open("FDemo.txt",'a') as file:
 
 
 
-
 #Opening file
 
 #Read 
@@ -70,3 +69,7 @@ try:
 
 except FileNotFoundError:
    print("File not found")
+
+
+
+

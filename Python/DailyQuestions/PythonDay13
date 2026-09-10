@@ -131,6 +131,7 @@ uniqueS=set(sample_list)
 uniqueT=tuple(uniqueS)
 
 
+
 #Initialize min and max with the first element of the tuple
 min= uniqueT[0]
 max= uniqueT[0]

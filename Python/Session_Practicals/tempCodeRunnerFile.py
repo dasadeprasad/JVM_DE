@@ -1,7 +1,12 @@
-a=9
-try:
-  print(a/0)
+import logging
 
-except:
-   print("Error handled !!!")
-   print("a=",a)
+logging.basicConfig(filename="app.log" ,
+                    level=logging.INFO)
+marks=int(input("enter your marks:"))
+
+if marks>=40:
+        logging.info("student passed")
+        print("Passed")
+else:
+        logging.warning("student failed")
+        print("Failed")

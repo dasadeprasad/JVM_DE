@@ -1,0 +1,118 @@
+
+
+#1.python classes/objects
+
+Class: A blueprint or template used to create objects.
+It defines a set of attributes (data) and methods (functions) that the created objects will have.
+
+Object: An instance of a class. When a class is defined, 
+no memory is allocated until an object of that class is created.
+
+
+
+#2.python inheritance
+Inheritance allows a new class (Child/Subclass) to adopt the attributes and 
+methods of an existing class (Parent/Baseclass)
+
+class Animal: # Parent Class
+    def speak(self):
+        return "Animal sound"
+
+class Dog(Animal): # Child Class
+    def bark(self):
+        return "Woof!"
+    
+
+
+#3.python iterators
+An iterator is an object that contains a countable number of values and can be iterated upon (traversed through).
+
+1. __iter__(): Returns the iterator object itself
+2. __next__(): Returns the next item in the sequence. Reaching the end raises a StopIteration exception.
+
+
+
+4.python polymorphism.
+
+Polymorphism means "many forms." It allows different classes to have methods with the same name 
+but different implementations.
+This lets you execute the same method call on different object types.
+
+class Dog:
+	def sound(self):
+		print("barking")
+class Cat:
+	def sound(self):
+		print("meows")
+
+def makesound(animal):
+	animal.sound()
+
+d=Dog()
+c=Cat()
+
+makesound(d)
+makesound(c)
+
+
+
+5.python modules.
+A module is a file containing Python code (functions, classes, or variables) with a .py extension.
+You use modules to break down large programs into manageable, reusable organized files using the import statement.
+
+
+
+6.What is Pandas in Python?
+Pandas is an open-source Python library used for data manipulation, analysis, and cleaning. It is built on top of NumPy and 
+provides highly efficient data structures designed to handle structured (tabular, multidimensional) data easily
+
+
+
+7.Mention the different types of Data Structures in Pandas?
+Pandas primarily relies on two core data structures to handle data:
+
+A 1D labeled array capable of holding any data type.
+A 2D labeled, size-mutable tabular structure with rows and columns.
+
+
+
+
+8.What are the significant features of the pandas Library?
+
+Fast DataFrame object for data manipulation with integrated indexing.
+Tools for loading data from various formats (CSV, Excel, SQL databases, JSON).
+Smart data alignment and integrated handling of missing data (NaN values).
+Flexible reshaping and pivoting of data sets.
+High-performance merging, joining, and grouping operations.Time-series functionality for date range generation and moving window statistics.
+
+
+
+9.Define Series in Pandas?
+A Series is a one-dimensional array-like object that can hold any data type(integers, strings, floating-point numbers, Python objects, etc.).
+ Each element in a Series is associated with a data label called an index.
+
+
+
+10.Define DataFrame in Pandas?
+
+A DataFrame is a two-dimensional, size-mutable, tabular data structure with labeled axes (rows and columns). 
+It is essentially a collection of Series objects aligned by a common index, resembling an Excel spreadsheet or a SQL tab
+
+
+
+11.What are the different ways in which a series can be created?
+A Pandas Series can be initialized by passing data along with an optional index using pd.Series(data, index). 
+The most common data inputs include
+
+From a Python List:
+pd.Series([10, 20, 30])
+
+From a NumPy Array:
+python import numpy as np
+pd.Series(np.array([1, 2, 3]))
+
+From a Python Dictionary: (Keys automatically become the index labels)
+pd.Series({'a': 100, 'b': 200})
+
+From a Scalar Value:
+pd.Series(5, index=[0, 1, 2])

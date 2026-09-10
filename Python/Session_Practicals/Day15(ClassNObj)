@@ -1,0 +1,146 @@
+#Day15
+#Class
+
+class student:
+  name ="JVM"
+  age =25
+
+  def show(self):
+    print(" Name:",self.name,"\n","Age:",self.age)
+
+
+std=student()
+std.show()
+
+
+#Calculator
+
+class Calculator:
+  a=int(input("Enter first number:"))
+  b=int(input("Enter second number:"))
+
+  def Add(self):
+    print("Addition is:",self.a+self.b)
+  def Sub(self):
+    print("Subtraction is:",self.a-self.b)
+
+
+c1=Calculator()
+c1.Add()
+c1.Sub()   
+
+
+
+#Abstract class
+
+from abc import ABC,abstractmethod
+
+class Animal(ABC):#abstract class
+    @abstractmethod
+    def sound(self):
+        pass
+class Dog(Animal): #concrete class
+    def sound(self):
+        print("barking")
+class Cat(Animal): #concrete class
+    def sound(self):
+        print("meow")
+
+
+dog=Dog()
+cat=Cat()
+dog.sound()
+cat.sound()
+
+
+
+#Case Study
+
+#student Data ETL
+
+from abc import ABC ,abstractmethod
+
+class ETL(ABC):
+    @abstractmethod
+    def extraction(self):
+        pass
+    @abstractmethod
+    def transform(self):
+        pass
+    @abstractmethod
+    def loading(self):
+        pass
+
+class StudentETL(ETL):
+    def extraction(self):
+        print("data abstraction")
+        dt=[ {"name": "Anjali", "marks": 85},            
+             {"name": "Rahul", "marks": 78},
+             {"name": "Priya", "marks": 92}]        
+        return dt
+
+    def transform(self,dt):
+        for student in dt:
+            if student["marks"]>=75:
+                student["result"]="good"
+            else:
+                 student["result"]="averaage"
+        return dt
+
+    def loading(self,dt):
+        print("your data loading here")
+        for student in dt:
+            print(student)
+
+etl=StudentETL()
+dt=etl.extraction()
+dt=etl.transform(dt)
+etl.loading(dt)
+
+
+
+#Data Enacpsulation
+
+class Customer:
+	def __init__(self,cid,name,email,salary):
+		self.cid=cid
+		self.name=name
+		self.email=email
+		self.__salary=salary
+
+	def get_salary(self):
+		return self.__salary
+
+	def set_salary(self,salary):
+		if salary>=0:
+			self.__salary=salary
+		else:
+			print("invalid salary")
+   
+cust=Customer(101,"prasad","prasad@gmail.com",50000)
+print("name=",cust.name)
+print("email=",cust.email)
+print("salary=",cust.get_salary())
+cust.set_salary(70000)
+print("updated salary=",cust.get_salary())
+
+
+
+#Inheritance
+
+class Base:
+  def __init__(self,val1,val2):
+    self.val1=val1
+    self.val2=val2
+ 
+  def add(self):
+    print("Addition is:",self.val1+self.val2)
+
+class Derived(Base):
+ def sub(self):
+  print("Subtraction is:",self.val1-self.val2)
+
+
+d1=Derived(10,5)
+d1.add()
+d1.sub()

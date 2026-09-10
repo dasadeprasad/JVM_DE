@@ -1,0 +1,102 @@
+#Day16
+#2
+
+import logging
+
+logging.basicConfig(level=logging.INFO)
+logging.info("Program started")
+logging.info("Data Loaded")
+
+
+#3
+
+import logging
+
+logging.basicConfig(filename="app.log" ,
+                    level=logging.INFO)
+marks=int(input("enter your marks:"))
+
+if marks>=40:
+        logging.info("student passed")
+        logging.warning("student Passed")
+        print("Passed")
+else:
+        logging.info("student Failed")
+        logging.warning("student failed")
+        print("Failed")
+
+
+#Day17
+
+import logging
+
+logging.info("Program Started")
+#print("System started")
+logging.warning("System about to restart ")
+logging.error("System reStarted press any key")
+
+"""
+1.Logging.Debug()
+2.Logging.Info()
+3.Logging.warning()
+4.Logging.error()
+5.Logging.critical()
+"""
+
+
+#1.Debug
+
+import logging
+
+logging.basicConfig(level=logging.ERROR)
+logging.debug("this is debugging") #detailed debugg informatation
+logging.info("normal program ")#normal program execution
+logging.warning("something unexpected")#something unexpected but program can continue
+logging.error("error occured") #when an error occured
+logging.critical("serious problem")#when there is a serious problem
+
+
+#Ex
+import logging
+
+logging.basicConfig(level=logging.ERROR)
+
+data=[]
+if len(data)==0:
+  logging.error("No Data Present")
+
+logging.critical("Database Lost!!!")  
+
+
+#Formatting
+
+import logging
+logging.basicConfig(level=logging.INFO,format="%(asctime)s-%(levelname)s-%(message)s")
+
+logging.info("normal program ")#normal program execution
+logging.warning("something unexpected")#something unexpected but program can continue
+logging.error("error occured") #when an error occured
+
+
+
+#
+
+import logging
+logging.basicConfig(level=logging.INFO,format="%(asctime)s-%(levelname)s-%(message)s")
+
+logging.info("normal program ")#normal program execution
+logging.warning("something unexpected")#something unexpected but program can continue
+logging.error("error occured") #when an error occured
+
+
+
+#Handler
+
+import logging
+logger=logging.getLogger("myjvm")
+logger.setLevel(logging.INFO)
+fh=logging.FileHandler("app.log")
+logger.addHandler(fh)
+logging.info("normal program ")#normal program execution
+logging.warning("something unexpected")#something unexpected but program can continue
+logging.error("error occured")
