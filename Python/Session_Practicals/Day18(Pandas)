@@ -1,0 +1,122 @@
+#Day18
+
+#Pandas
+
+import pandas as pd
+
+age=pd.Series([10,20,45,65],index=["Raj","Aditya","Amar","Sam"])
+print(age)
+
+print(">>>",age[:2])
+print(">>>",age.index[2])
+
+
+
+#Dict to series
+
+import pandas as pd
+
+
+dict1={'Aditya':25,'Om':25,"Sam":26}
+print(" Dict:",dict1)
+
+ser=pd.Series(dict1)
+print("Series:\n",ser)
+
+
+#iloc used for accessing values
+
+import pandas as pd
+age=pd.Series([10,20,45,65])
+
+print(age.iloc[1:3])
+
+
+#same index
+
+import pandas as pd
+age=pd.Series(10,index=["Raj","Aditya","Amar","Sam"])
+
+print(age.index)
+print(age.values)
+
+ser = pd.Series(age)
+print(ser)
+
+
+
+#update #add #drop
+
+import pandas as pd
+
+age=pd.Series([76,87,56])
+print(age)
+
+age.iloc[1]=34  #update value
+age.loc[3]=90  #add new value
+
+age.drop(1)    #drop value
+
+print(age)
+
+
+#filter
+
+import pandas as pd
+age=pd.Series([10,20,45,65])
+
+print(age[age>=45]) #filter for single condn
+
+#filter for multiple condn
+res=age[(age<75) & (age>=55)] 
+print(res)
+
+
+#missing values
+
+import pandas as pd
+
+age=pd.Series([10,20,null,45,65,null])
+
+print(age.isna()) #Display the null values
+print(age.isna().sum()) #total missing values
+
+
+
+
+
+#Functions in pandas -min -max -describe -min -mean
+
+import pandas as pd
+age=pd.Series([76,87,None,56,None])
+
+print(age.describe()) # it will remove the null val from dataset
+
+print("Max:",age.max())
+print("Min:",age.min())
+print("Count:",age.count())
+print("Mean:",age.mean())
+
+
+
+#Case Study
+# imagine a clg receives student marks from difft sources
+#1 check total no of students
+#2 find avg
+#3 find std who passed
+#4 find failed std
+#5 find highest marks
+
+import pandas as pd
+
+marks= [80,35,92,76,23]
+
+marks = pd.Series(marks,
+                  index=["Raj","Mohit","Shyam","Riya","Kamna"],
+                  name="Marks"
+                  )
+print(marks)
+print("Average",marks.mean())
+print("Students Passed:\n",marks[marks>=35].count())
+print("Students Failed:\n",marks[marks<35].count())
+print("Highest Marks:\n",marks.max())

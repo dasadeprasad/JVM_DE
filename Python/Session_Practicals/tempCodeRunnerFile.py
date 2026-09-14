@@ -1,12 +1,35 @@
-import logging
 
-logging.basicConfig(filename="app.log" ,
-                    level=logging.INFO)
-marks=int(input("enter your marks:"))
+import pandas as pd  
 
-if marks>=40:
-        logging.info("student passed")
-        print("Passed")
-else:
-        logging.warning("student failed")
-        print("Failed")
+df=pd.read_csv("F:\JVM_DE_Git\JVM_DE\Python\Session_Practicals\laptop_battery_health_usage_updated.csv")
+#print entire dataset
+#print(df) 
+
+"""
+#print first 5 rows
+print(df.head(5))  
+
+#print last 1 row
+print("\nTail--->",df.tail(1))
+
+#print random
+print(df.sample(5))
+
+# ROWS: COLS
+print("Shape:::::",df.shape())
+
+
+#print all columns
+print(df.columns())
+
+#Information
+
+"""
+#information
+print(df.info())
+
+#describe (count min max )
+print(df.describe())
+
+
+print(df.describe(include="all"))
