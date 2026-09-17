@@ -1,5 +1,19 @@
-import pandas as pd  
+#Day20
 
-df=pd.read_csv("laptop_battery_health_usage_updated.csv")
-print(df.head())
 
+#loc
+
+import pandas as pd 
+
+df = pd.read_csv("F:\JVM_DE_Git\JVM_DE\Python\Session_Practicals\laptop_battery_health_usage_updated.csv")
+
+#print(df.head())
+
+#for single cell
+print("Single: ",df.loc[0,"device_id"]) 
+
+#for selective rows
+print("Selected:\n",df.loc[0:3,["device_id","brand"]])
+
+#all
+print("All",df.loc[:,["device_id","brand"]])

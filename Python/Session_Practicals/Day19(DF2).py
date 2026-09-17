@@ -81,6 +81,7 @@ print(df.head(10))
 df=df.reset_index(drop=True)
 
 #validate
+
 print(df.info())
 print(df.describe())
 print(df.isnull().sum())
