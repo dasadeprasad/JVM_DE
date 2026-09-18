@@ -1,19 +1,8 @@
-#Day20
 
+import pandas as pd
 
-#loc
+#Extractiion
 
-import pandas as pd 
+df=pd.df = pd.read_csv("sampF:\JVM_DE_Git\JVM_DE\Python\Session_Practicals\laptop_battery_health_usage_updated.csvle.csv")
 
-df = pd.read_csv("F:\JVM_DE_Git\JVM_DE\Python\Session_Practicals\laptop_battery_health_usage_updated.csv")
-
-#print(df.head())
-
-#for single cell
-print("Single: ",df.loc[0,"device_id"]) 
-
-#for selective rows
-print("Selected:\n",df.loc[0:3,["device_id","brand"]])
-
-#all
-print("All",df.loc[:,["device_id","brand"]])
+print(df.shape)

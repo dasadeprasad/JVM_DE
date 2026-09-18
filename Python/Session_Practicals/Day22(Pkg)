@@ -6,3 +6,53 @@
 # Extraction --> Transformation --> Loading
 
 
+import pandas as pd
+
+#Extractiion
+
+df = pd.read_csv("F:\JVM_DE_Git\JVM_DE\Python\Session_Practicals\laptop_battery_health_usage_updated.csv")
+
+print(df.shape)
+
+#missing values
+print(df.isnull().sum())
+
+#duplicates
+print("\n Duplicates:",df.duplicated().sum()) #count of dups
+
+df=df.drop_duplicates() #removing dups
+
+print("Length of dups:", len(df)) #count of dups
+
+#brand dups
+print("Brand Dups:",df["brand"].duplicated().sum())
+
+
+#keep only first occurance
+df=df.drop_duplicates(subset=['brand'],keep="first")
+print("\n Brand Dups", df)
+
+#Transformation
+#null values assign NA or 0
+
+col=["model_year","battery_health_percent"]
+for var in col:
+    df[var]=df[var].fillna('NA') #or fillna(0)
+print("After Transformation ==> \n",df[col].head(5))    
+
+col1=["usage_type","device_id","brand","os","overheating_issues"]
+for var in col1:
+    df[var]=df[var].fillna('Unknown')
+print("After Transforamtion ==>\n",df[col1].head())
+
+
+#Null values
+print("\n Null Values in Charging Cycles:",df['charging_cycles'].isnull().sum())
+
+df1=df['charging_cycles']=df["charging_cycles"].fillna(df["charging_cycles"].mean())
+print("===>",df1.head(10))
+
+
+
+
+#Between

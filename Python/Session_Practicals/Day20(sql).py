@@ -80,7 +80,9 @@ df2["daily_usage"]=df2["daily_usage_hours"].apply(lambda x:x*60)
 
 print(df2[["device_id", "daily_usage_hours","daily_usage"]].head())    
 
-of laptop of each brand
+
+
+# laptop of each brand
 
 print(df.groupby("brand")["device_id"].count())
 #Mapping Data
@@ -95,6 +97,7 @@ Rating={
         4:"good" ,
         5:"Very good"
        }
+
 df2=df.copy()
 df2["Performance"]=df2["performance_rating"].map(Rating)
 print(df2[["device_id","Performance"]].head())
