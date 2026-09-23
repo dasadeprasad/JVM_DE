@@ -46,6 +46,7 @@ for col in textcol:
 print(df)
 
 
+
 #fill missing values
 import pandas as pd
 

@@ -33,7 +33,7 @@ Std=('raj',10.5,22,'mohit',True)
 print("STD List", Std)
 del Std
 
-#Searching in tuple - IN NOT IN
+#Searching in tuple - IN &  NOT IN
 print("raj" in student)
 print("Don" not in student)
 
@@ -41,7 +41,7 @@ print("Don" not in student)
 #marks = (98, 45, 76, 34, 87)
 #marks.sort()
 
-# Sorted() Supports
+#Sorted() Supports
 #sorted() does not modify the original tuple.Instead, it returns a new list.
 
 marks = (98, 45, 76, 34, 87)

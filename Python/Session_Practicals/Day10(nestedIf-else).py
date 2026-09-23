@@ -40,13 +40,15 @@ Std=[["Rupesh",90],["Anjali",85],["Kumar", 30]]
 print("List:", Std)
 stu1 = Std[0]
 stu2 = Std[1]
-stu3 = Std[2] #extract
+stu3 = Std[2]
+
+#extract
 
 if stu1[1] >= 0 and stu1[1] <= 100:
     if stu1[1] >= 40:
         stu1.append("pass")
         if stu1[1] >= 75:
-            stu1.append("excellent")
+            stu 1.append("excellent")
     else:
         stu1.append("fail")
 else:

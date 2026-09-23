@@ -1,4 +1,4 @@
-import Pract 
+import JVM_DE.Python.Session_Practicals.PackagePack.Pract as Pract 
 
 marks=100
 

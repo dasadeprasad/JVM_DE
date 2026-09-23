@@ -6,6 +6,8 @@
 # Extraction --> Transformation --> Loading
 
 
+from importlib.metadata import files
+
 import pandas as pd
 
 #Extractiion
@@ -56,3 +58,79 @@ print("===>",df1.head(10))
 
 
 #Between
+import pandas as pd 
+df = pd.read_csv("F:\JVM_DE_Git\JVM_DE\Python\Session_Practicals\laptop_battery_health_usage_updated.csv")
+
+res=df["performance_rating"].between(4,5)
+print(df.head())
+
+
+res=df["model_year"].between(21,23)
+print("Model Year betn 21-23 \n",res.head())
+
+res=df["charging_cycles"].between(500,1000)
+print("harging_cycles betn 500-1000 \n",res.head(5))
+
+
+
+#Loading
+import pandas as pd 
+df = pd.read_csv("F:\JVM_DE_Git\JVM_DE\Python\Session_Practicals\laptop_battery_health_usage_updated.csv")
+
+res=df["daily_usage_hours"].between(0,6)
+print(res.head())
+
+
+
+
+
+
+############### Doubt ###################
+#logging
+
+import pandas as pd
+import logging
+
+df = pd.read_csv("F:\JVM_DE_Git\JVM_DE\Python\Session_Practicals\laptop_battery_health_usage_updated.csv")
+
+logging.basicConfig(filename="Data_ingestion__log.txt",
+                    level=logging.INFO,force=True)
+
+res=df['usage_type']=df['usage_type'].sum()
+df['usage_type']=df['usage_type'].fillna("Unknown")
+logging.info(f"{res} Missing values replaced with Unknown ")
+print(df["usage_type"].head())
+file.download("Data_ingestion_log.txt")
+
+
+
+
+#Incremental loading
+
+import pandas as pd
+#full loading
+df = pd.read_csv("F:\JVM_DE_Git\JVM_DE\Python\Session_Practicals\laptop_battery_health_usage_updated.csv")
+
+df["updated_at"]=pd.date_range(start='2026-09-02',periods=len(df),freq='h')
+print(df[["device_id","updated_at"]].head(2))
+
+# incremental loading using updated at
+last_watermark="2026-09-02 01:00:00"
+df["updated_at"]=pd.to_datetime(df["updated_at"])
+incdata=df[df["updated_at"]>last_watermark]
+print(incdata[["device_id","updated_at"]].head(2))
+
+
+import pandas as pd
+data={
+    "id":[1,2,3,4,5],
+    "name":["Raj","sham","baburao","sam","jvm"],
+    "updateddate":['2026-9-10','2026-9-12','2026-9-13','2026-9-15','2026-09-16']
+    }
+
+df=pd.DataFrame(data)
+print(df,"\n")
+lastload='2026-09-16' #watermark
+
+newdata=df[df['updateddate']>lastload]
+print("Incremental Data>> \n",newdata)

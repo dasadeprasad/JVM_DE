@@ -1,8 +1,13 @@
 
 import pandas as pd
+#full loading
+df = pd.read_csv("F:\JVM_DE_Git\JVM_DE\Python\Session_Practicals\laptop_battery_health_usage_updated.csv")
 
-#Extractiion
+df["updated_at"]=pd.date_range(start='2026-09-02',periods=len(df),freq='h')
+print(df[["device_id","updated_at"]].head(2))
 
-df=pd.df = pd.read_csv("sampF:\JVM_DE_Git\JVM_DE\Python\Session_Practicals\laptop_battery_health_usage_updated.csvle.csv")
-
-print(df.shape)
+# incremental loading using updated at
+last_watermark="2026-09-02 01:00:00"
+df["updated_at"]=pd.to_datetime(df["updated_at"])
+incdata=df[df["updated_at"]>last_watermark]
+print(incdata[["device_id","updated_at"]].head(2))

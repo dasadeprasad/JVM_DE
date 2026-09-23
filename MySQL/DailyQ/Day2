@@ -1,0 +1,54 @@
+1. Attributes of Indexes
+An index is a database structure used to speed up data retrieval. Its key attributes include:
+Uniqueness: Determines if the index allows duplicate values (Unique vs. Non-Unique).
+Key Columns: The specific column or combination of columns used to build the index.
+Type: The underlying data structure, such as B-Tree (standard), Hash (for equality matches), Bitmap (for low-cardinality data), or Clustered (determines physical storage order).
+Visibility: Defines whether the query optimizer considers the index during execution (Visible vs. Invisible).
+Storage Allocation: The physical space, tablespace, or memory partition assigned to hold the index data.
+
+2. What is a Cursor?
+A cursor is a database object that acts as a pointer to a specific row within a query result set. It allows developers to process a multi-row query result line-by-line rather than all at once. Cursors can be implicit (automatically created by the database) or explicit (defined manually by the programmer to control data manipulation).
+
+3. What is a One-to-One Relationship?
+A One-to-One (1:1) relationship occurs when a single record in one table corresponds to exactly one record in another table.
+Analogy: Every citizen has exactly one passport number, and that passport number belongs to exactly one citizen.
+
+4. What is a One-to-Many Relationship?
+A One-to-Many (1:N) relationship occurs when a single record in the first table can relate to multiple records in the second table, but a record in the second table only relates to one record in the first.
+Analogy: A mother can have multiple children, but each child has only one biological mother.
+
+5. What is DELETE?
+DELETE is a Data Manipulation Language (DML) command used to remove specific rows from a table based on a condition (using a WHERE clause). If no condition is specified, it removes all rows. It is a logged operation, meaning rows can be recovered using a rollback.
+
+6. What is DROP?
+DROP is a Data Definition Language (DDL) command used to completely remove an entire database object (like a table, view, or index) from the database schema. It destroys the data, the table structure, and all associated privileges or indexes. This operation cannot be rolled back easily.
+
+7. What is TRUNCATE?
+TRUNCATE is a Data Definition Language (DDL) command used to delete all rows from a table quickly. It preserves the table structure, column definitions, and indexes for future use, but empties the data completely by deallocating the data pages.
+
+8. Difference Between DELETE and DROP
+Feature	DELETE	DROP
+Command Type	Data Manipulation Language (DML)	Data Definition Language (DDL)
+Target	Removes specific or all rows from a table.	Removes the entire table structure and data.
+Structure	The table structure remains intact.	The table completely ceases to exist.
+Rollback	Can be rolled back if used inside a transaction.	Cannot be rolled back.
+
+
+9. Difference Between TRUNCATE and DELETE
+Feature	TRUNCATE	DELETE
+Command Type	Data Definition Language (DDL)	Data Manipulation Language (DML)
+Speed	Faster; deallocates data pages directly.	Slower; deletes rows one by one.
+Filtering	Cannot use a WHERE clause (removes everything).	Can use a WHERE clause to filter rows.
+Log Space	Uses minimal log space.	Uses significant log space (logs each row deletion).
+
+
+10. What is PL/SQL?
+PL/SQL (Procedural Language/Structured Query Language) is Oracle Corporation's proprietary extension for SQL. It combines the data manipulation power of SQL with the processing power of procedural programming languages (using loops, conditions, variables, and exception handling). It allows developers to write complex blocks of code, triggers, functions, and stored procedures that execute directly on the database server.
+If you want to dive deeper, let me know if you would like to see:
+Code examples for writing a basic PL/SQL block or Cursor
+How to write SQL queries that join One-to-Many relationships
+The performance impact of choosing Truncate vs. Delete in a live system
+
+
+
+

@@ -54,6 +54,8 @@ print("\n",df.iloc[0:3])
 
 # for accesing the lable data
 print("\nName(0)--->",df.loc[0,"name"]) #loc
+
+
 print("\nCourse[3]", df.iloc[0,3])      #iloc
 
 

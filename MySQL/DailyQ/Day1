@@ -1,0 +1,104 @@
+SQL DAY 1 – Questions & Answers
+
+1. What is SQL?
+SQL stands for Structured Query Language. It is used to communicate with and manage data in relational databases. We can use SQL to create tables, insert data, retrieve data, update data, and delete data.
+
+2. What is a database?
+A database is an organized collection of data that is stored and managed electronically. It helps us store, access, update, and manage data efficiently.
+Example: A college database can store student, course, and fees information.
+
+3. What is the difference between BETWEEN and IN operators in SQL?
+BETWEEN is used to check whether a value falls within a specified range.
+Example:
+SELECT * FROM students WHERE marks BETWEEN 50 AND 80;
+
+IN is used to check whether a value matches any value from a given list.
+Example:
+SELECT * FROM students WHERE city IN ('Pune', 'Mumbai', 'Nashik');
+
+Main difference:
+BETWEEN -> used for a range of values.
+IN -> used for a list of specific values.
+
+4. What do you mean by Data Definition Language (DDL)?
+DDL stands for Data Definition Language. It is used to create and modify the structure of database objects such as tables.
+Common DDL commands:
+CREATE
+ALTER
+DROP
+TRUNCATE
+
+Example:
+CREATE TABLE students (
+    student_id INT,
+    name VARCHAR(50)
+);
+
+5. What do you mean by Data Manipulation Language (DML)?
+DML stands for Data Manipulation Language. It is used to add, modify, and remove data stored in database tables.
+Common DML commands:
+INSERT
+UPDATE
+DELETE
+
+Example:
+INSERT INTO students VALUES (101, 'Om');
+
+6. What is the difference between Primary Key and Unique Constraint?
+Primary Key:
+- Uniquely identifies each record in a table.
+- Cannot contain NULL values.
+- Only one primary key constraint is allowed per table (it can contain multiple columns as a composite key).
+
+Unique Constraint:
+- Ensures that values in a column or group of columns are unique.
+- NULL handling can vary by database system.
+- A table can have multiple UNIQUE constraints.
+
+Example:
+student_id -> Primary Key
+email -> UNIQUE
+
+7. What is a View in SQL?
+A View is a virtual table based on the result of an SQL query. It does not normally store the actual data separately; it displays data from one or more underlying tables.
+
+Example:
+CREATE VIEW student_view AS
+SELECT student_id, name
+FROM students;
+
+We can use the view like a table:
+SELECT * FROM student_view;
+
+8. What do you mean by Foreign Key?
+A Foreign Key is a column or group of columns that creates a relationship between two tables. It usually refers to the Primary Key or a UNIQUE key in another table.
+
+Example:
+Students table:
+student_id (Primary Key)
+
+Orders table:
+student_id (Foreign Key)
+
+The foreign key helps maintain referential integrity between related tables.
+
+9. What is Normalization?
+Normalization is the process of organizing data in a database to reduce data duplication and improve data consistency.
+
+Common normal forms:
+1NF - Atomic values and no repeating groups.
+2NF - 1NF + no partial dependency on a composite key.
+3NF - 2NF + no transitive dependency.
+
+Example:
+Instead of storing the same department information repeatedly in a student table, we can create a separate department table and connect it using a foreign key.
+
+10. What is Denormalization?
+Denormalization is the process of intentionally combining or duplicating data in tables to reduce the number of joins and improve read/query performance.
+
+Example:
+Instead of getting student and department details from two separate tables using a JOIN, some commonly required department information may be stored directly in the student table.
+
+Main difference:
+Normalization -> reduces data duplication and improves data consistency.
+Denormalization -> may increase duplication but can improve read performance.
