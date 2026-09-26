@@ -1,10 +1,104 @@
 1.NOT NULL Constraint.
+
+Ensures a column cannot contain NULL values.
+
+CREATE TABLE Student (
+    id INT NOT NULL,
+    name VARCHAR(50) NOT NULL
+);
+
 2.UNIQUE Constraint.
+Ensures that all values in a column are different.
+
+CREATE TABLE Student (
+    id INT UNIQUE,
+    email VARCHAR(100) UNIQUE
+);
+
 3.DEFAULT Constraint.
+Provides a default value when no value is given.
+
+CREATE TABLE Student (
+    id INT,
+    city VARCHAR(50) DEFAULT 'Pune'
+);
+
 4.CHECK Constraint.
+Ensures that values satisfy a specific condition.
+
+CREATE TABLE Student (
+    id INT,
+    age INT CHECK (age >= 18)
+);
+
 5.PRIMARY KEY Constraint.
+Uniquely identifies each row in a table.
+
+Properties:
+
+Cannot contain NULL
+Must be UNIQUE
+Only one primary key per table
+CREATE TABLE Student (
+    id INT PRIMARY KEY,
+    name VARCHAR(50)
+);
+
 6.FOREIGN KEY Constraint.
-7.what is select in sql
-8.what is where clause 
+Creates a relationship between two tables.
+
+CREATE TABLE Department (
+    dept_id INT PRIMARY KEY,
+    dept_name VARCHAR(50)
+);
+
+CREATE TABLE Student (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    dept_id INT,
+    FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
+);
+
+
+7.what is select in sql.
+SELECT is used to retrieve data from a table.
+
+SELECT * FROM Student;
+
+8.what is where clause.
+WHERE is used to filter rows based on a condition.
+
+SELECT * 
+FROM Student
+WHERE age > 18;
+
+
 9.what is having clause.
+
+HAVING is used to filter grouped/aggregated results.
+
+Usually used with GROUP BY.
+
+SELECT dept_id, COUNT(*)
+FROM Student
+GROUP BY dept_id
+HAVING COUNT(*) > 5;
+
 10.what is the difference betweenvwhere clause and having?
+
+WHERE	
+Filters rows	
+Used before GROUP BY	
+Generally used with individual rows	Generally 
+Cannot normally filter using aggregate result	
+
+HAVING--
+Filters groups
+Used after GROUP BY
+used with aggregate functions
+Can filter aggregate results
+
+
+WHERE → filters rows
+GROUP BY → creates groups
+HAVING → filters groups
