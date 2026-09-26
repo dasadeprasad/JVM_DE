@@ -1,10 +1,12 @@
 SQL DAY 1 – Questions & Answers
 
 1. What is SQL?
-SQL stands for Structured Query Language. It is used to communicate with and manage data in relational databases. We can use SQL to create tables, insert data, retrieve data, update data, and delete data.
+SQL stands for Structured Query Language. It is used to communicate with and manage data in relational databases.
+ We can use SQL to create tables, insert data, retrieve data, update data, and delete data.
 
 2. What is a database?
-A database is an organized collection of data that is stored and managed electronically. It helps us store, access, update, and manage data efficiently.
+A database is an organized collection of data that is stored and managed electronically. It helps us store, access, update,
+ and manage data efficiently.
 Example: A college database can store student, course, and fees information.
 
 3. What is the difference between BETWEEN and IN operators in SQL?
@@ -17,6 +19,7 @@ Example:
 SELECT * FROM students WHERE city IN ('Pune', 'Mumbai', 'Nashik');
 
 Main difference:
+
 BETWEEN -> used for a range of values.
 IN -> used for a list of specific values.
 
