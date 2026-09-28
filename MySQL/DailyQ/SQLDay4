@@ -1,0 +1,125 @@
+1. What is INSTRING?
+
+INSTR() is used to find the position of a substring inside a string.
+
+SELECT INSTR('HELLO', 'L');
+
+Output: 3
+
+Note: INSTR() is commonly used in MySQL/Oracle. SQL Server uses CHARINDEX().
+
+
+2. What is SUBSTRING?
+
+SUBSTRING() is used to extract a part of a string.
+
+SELECT SUBSTRING('HELLO WORLD', 1, 5);
+
+Output: HELLO
+
+
+3. What is DISTINCT?
+
+DISTINCT removes duplicate values from the result.
+
+SELECT DISTINCT city
+FROM students;
+
+Example output:
+
+Pune
+Mumbai
+Delhi
+
+
+4. What is CONCAT?
+
+CONCAT() is used to join two or more strings.
+
+SELECT CONCAT('Hello', ' ', 'Aditya');
+
+Output:
+
+Hello Aditya
+
+
+
+5. What is IN operator?
+
+IN checks whether a value exists in a given list of values.
+
+SELECT *
+FROM students
+WHERE city IN ('Pune', 'Mumbai');
+
+
+
+6. What is BETWEEN operator?
+
+BETWEEN checks whether a value falls within a specified range, including both boundaries.
+
+SELECT *
+FROM employees
+WHERE salary BETWEEN 30000 AND 50000;
+
+
+
+7. What are AND, OR, and NOT operators?
+
+AND → All conditions must be true.
+
+SELECT *
+FROM students
+WHERE age > 18 AND city = 'Pune';
+
+
+OR → At least one condition must be true.
+
+SELECT *
+FROM students
+WHERE city = 'Pune' OR city = 'Mumbai';
+
+
+NOT → Reverses the condition.
+
+SELECT *
+FROM students
+WHERE NOT city = 'Pune';
+
+
+
+8. What is SUM()?
+
+SUM() calculates the total of a numeric column.
+
+SELECT SUM(salary)
+FROM employees;
+
+
+
+9. What are MIN() and MAX()?
+
+MIN() → Finds the smallest value.
+
+MAX() → Finds the largest value.
+
+SELECT MIN(salary), MAX(salary)
+FROM employees;
+
+MIN     MAX
+25000   80000
+
+
+
+10. What is TOP?
+
+TOP is used to return a specific number of rows. It is mainly used in SQL Server.
+
+SELECT TOP 5 *
+FROM employees;
+
+MySQL uses LIMIT instead:
+
+SELECT *
+FROM employees
+LIMIT 5;
