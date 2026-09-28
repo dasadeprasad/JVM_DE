@@ -1,13 +1,14 @@
-CREATE TABLE emp (
+CREATE TABLE Employeeemployee (
     emp_id INT AUTO_INCREMENT PRIMARY KEY,
-    first_name VARCHAR(50) NOT NULL,
-    last_name VARCHAR(50) NOT NULL,
+    emp_name VARCHAR(50) NOT NULL,
     department VARCHAR(50),
     salary DECIMAL(10, 2),
     hire_date DATE
 );
 
-INSERT INTO emp (first_name, last_name, department, salary, hire_date) VALUES
+select * from employee;
+
+INSERT INTO employee (first_name, last_name, department, salary, hire_date) VALUES
 ('Arjun', 'Sharma', 'IT', 85000.00, '2023-03-15'),
 ('Priya', 'Patel', 'HR', 62000.00, '2022-08-21'),
 ('Rohan', 'Verma', 'Finance', 95000.00, '2021-11-01'),
@@ -20,10 +21,10 @@ INSERT INTO emp (first_name, last_name, department, salary, hire_date) VALUES
 ('Diya', 'Choudhury', 'IT', 82000.00, '2024-07-22');
 
 
-SELECT * FROM emp;
+-- SELECT * FROM emp;
 
 
-
-SELECT first_name, last_name, salary 
-FROM emp 
-WHERE department ='IT' and salary >60000;
+-- SELECT first_name, last_name, salary 
+-- FROM employee 
+-- WHERE department ='IT' and salary >60000;
+commit;
