@@ -1,0 +1,62 @@
+
+1.. What are Tables and Fields?
+• Tables are the core database objects that store data in a structured format using vertical columns and horizontal rows.
+• Fields are the individual columns within a table, each designed to store a specific piece of information 
+or attribute (such as Employee_ID or First_Name).
+
+
+2.What is a Join? List its different types.
+A Join is an operation used to combine rows from two or more tables based on a related column between them.
+• Inner Join: Returns only the rows that have matching values in both tables.
+• Left (Outer) Join: Returns all rows from the left table, plus matching rows from the right table (unmatched right rows appear as NULL).
+• Right (Outer) Join: Returns all rows from the right table, plus matching rows from the left table (unmatched left rows appear as NULL).
+• Full (Outer) Join: Returns all rows when there is a match in either the left or right table.
+
+
+3.What is a Self-Join?
+A Self-Join is a regular join in which a table is joined with itself. It is highly useful for querying hierarchical data, such as finding which employee reports to which manager within the same employee table.
+
+
+4. What is a Cross-Join?
+A Cross-Join returns the Cartesian product of the two tables. It pairs every single row from the first table with every single row from the second table, resulting in a total row count of (Rows in Table A × Rows in Table B).
+
+
+5.What is the difference between Clustered and Non-clustered index?
+
+Feature	Clustered Index	Non-Clustered Index
+Data Storage	Physically sorts and stores the actual data rows of the table.	Stores index keys with pointers back to the actual data rows.
+Limit per Table	Only one per table.	Multiple indexes allowed per table.
+Speed	Faster for retrieving ranges of data.	Slower due to the extra lookup step to find the row.
+
+
+6.What is a Subquery? What are its types?
+A Subquery is a query nested inside another SQL statement (such as a SELECT, INSERT, UPDATE, or DELETE).
+• Scalar Subquery: Returns exactly one value (one row and one column).
+• Multi-Row Subquery: Returns a list of values in a single column (used with operators like IN, ANY, ALL).
+• Correlated Subquery: References columns from the outer query, executing once for every row processed by the outer query.
+
+
+7.What are some common clauses used with SELECT query in SQL?
+• WHERE: Filters rows based on specific conditions before grouping.
+• GROUP BY: Groups rows that share the same values into summary rows.
+• HAVING: Filters summarized groups after a GROUP BY has been applied.
+• ORDER BY: Sorts the final result set in ascending or descending order.
+
+
+
+8.What are UNION, MINUS and INTERSECT commands?
+• UNION: Combines the result sets of two queries and removes duplicate rows (use UNION ALL to keep duplicates).
+• MINUS (or EXCEPT): Returns unique rows from the first query that do not appear in the second query.
+• INTERSECT: Returns only the unique rows that are present in the results of both queries.
+
+9.What is Cursor? How to use a Cursor?
+A Cursor is a database object used to retrieve, manipulate, and navigate through a result set one row at a time, rather than processing the entire set at once.
+How to use a Cursor (The 4 Lifecycle Steps):
+1. DECLARE: Define the cursor name and its associated SELECT query.
+2. OPEN: Initialize the cursor and populate it with data.
+3. FETCH: Retrieve the current row data into variables to process it.
+4. CLOSE & DEALLOCATE: Release the current row locks and free up database memory.
+
+10.What are Entities and Relationships?
+• Entities: A real-world object, place, person, or concept that can be uniquely identified and stored as a table in a database (e.g., Customer, Product).
+• Relationships: The logical associations or links established between two or more entities (e.g., A Customer places an Order).
