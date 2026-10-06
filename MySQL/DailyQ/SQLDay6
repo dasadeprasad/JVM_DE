@@ -1,10 +1,56 @@
 write all the command and query for all given below.
 1.CREATE
+
+
+CREATE TABLE DEMO(
+    ID INT PRIMARY KEY,
+    NAME VARCHAR(50),
+    AGE INT,
+    ADDRESS VARCHAR(100)
+);
+
 2.ALTER
+
+ALTER TABLE DEMO
+ADD COLUMN EMAIL VARCHAR(100);
+
+ALTER TABLE DEMO
+MODIFY COLUMN NAME VARCHAR(80);
+
+
 3.DROP
+ALTER TABLE DEMO
+DROP COLUMN ADDRESS;
+
+DROP TABLE DEMO;
+
+
 4.TRUNCATE
+
+TRUNCATE TABLE DEMO;
+
+
 5.INSERT
+
+INSERT INTO DEMO (ID, NAME, AGE, ADDRESS, EMAIL) 
+VALUES (1, 'John Doe', 30, '123 Main St', 'john.doe@example.com');
+
 6.UPDATE
+
+UPDATE DEMO
+SET AGE = 31, EMAIL = 'john.doe@newdomain.com'
+WHERE ID = 1;
+
+
 7.DELETE
+
+DELETE FROM DEMO
+WHERE ID = 1;   
+
+
 8.Grant
+GRANT SELECT, INSERT, UPDATE ON DEMO TO 'username'@'localhost';
+
 9.Revoke
+REVOKE INSERT, UPDATE ON DEMO FROM 'username'@'localhost';
+

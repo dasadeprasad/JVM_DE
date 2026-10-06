@@ -24,7 +24,6 @@ inner join empdetails on empBasic.EmpId=empdetails.EmpID;
 
 
 
-
 --------------- Join Day 2 -------------------------
 
 select *from student;

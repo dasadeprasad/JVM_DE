@@ -1,0 +1,75 @@
+1.COMMIT
+COMMIT;
+
+
+2.ROLLBACK
+ROLLBACK;
+
+3.SAVEPOINT
+
+SAVEPOINT savepoint_name;
+
+4.SQL Arithmetic Operators
+
+SELECT employee_id, employee_name, salary, 
+       salary + 100 AS "salary + 100"
+FROM addition;
+
+SELECT employee_id, employee_name, salary, 
+       salary - 100 AS "salary - 100"
+FROM subtraction;
+
+SELECT employee_id, employee_name, salary, 
+       salary * 100 AS "salary * 100"
+FROM addition;
+
+SELECT employee_id, employee_name, salary, 
+       salary / 100 AS "salary / 100"
+FROM addition;
+
+5.SQL Comparison Operators:
+
+SELECT product_name, price 
+FROM ecom_store.products 
+WHERE price >= 100.00;
+
+
+SELECT order_id, order_date 
+FROM sales.orders 
+WHERE order_date > '2026-01-01';
+
+WHERE age < 21
+WHERE salary > 50000
+
+6.round function 
+
+The ROUND() function approximates a numeric value to a specified number of decimal places.
+ If no decimal length is specified, it rounds to the nearest whole integer.
+• Syntax: ROUND(number, decimals)
+
+Demo Example:
+sql
+SELECT 
+    ROUND(123.4567, 2) AS Round_Two_Decimals, -- Rounds up because of '6'
+    ROUND(123.4532, 2) AS Round_Down,         -- Rounds down because of '3'
+    ROUND(123.4567, 0) AS Round_Whole_Number;
+
+7.instring
+
+SELECT 
+    INSTR('Database Management System', 'base') AS Match_Found,
+    INSTR('Database Management System', 'SQL') AS No_Match;
+
+8.substring
+
+SELECT 
+    SUBSTRING('Hello World', 1, 5) AS Extract_First,
+    SUBSTRING('Hello World', 7, 5) AS Extract_Second;
+
+
+9 duplicate record.
+
+SELECT EmpID, Name, COUNT(*) AS Occurrence_Count
+FROM Employees
+GROUP BY EmpID, Name
+HAVING COUNT(*) > 1;
