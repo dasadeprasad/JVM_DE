@@ -1,0 +1,11 @@
+day 9
+1 .Name the different configuration files in Hadoop
+2. What are the various components of Apache HBase?
+3.What is the syntax to run a MapReduce program?
+4. What are the various schedulers in YARN?
+5.What are the most common output formats in Hadoop?
+6.What is Apache Pig and why is it preferred over MapReduce?
+ 7.What is a SequenceFile in Hadoop?
+8.what is bucketing in hive?
+9.what is partitioning in hive?
+10 difference between partitioning and bucketing?
