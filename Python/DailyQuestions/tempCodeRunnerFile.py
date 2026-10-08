@@ -1,7 +1,10 @@
-from .Pythonpack import Pract
-marks=100
+dict1={"brand": "Ford",
+  "model": "Mustang",
+  "year": 1964}
 
-if Pract.validate(marks):
- print("Valid marks")
+dict2={"brand": "BMW",
+  "model": "X5",
+  "year": 2020}
 
-else:
+res=dict1 | dict2
+print(res)

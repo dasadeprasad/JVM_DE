@@ -1,26 +1,7 @@
-sample_list = [87, 45, 41, 65, 94, 41, 99, 94]
 
-print("Original List:", sample_list)
+a = 0
+b = 1
 
-#Remove duplicates by converting to a set
-uniqueS=set(sample_list)  
-
-#Convert the set to a tuple
-uniqueT=tuple(uniqueS)
-
-
-#Initialize min and max with the first element of the tuple
-min= uniqueT[0]
-max= uniqueT[0]
-
-#Loop through the tuple to find min and max manually
-
-for num in sample_list:
-    if num < min:
-        min = num
-
-    if num > max:
-        max = num
-
-print("Minimum number is:", min)
-print("Maximum number is:", max)
+for i in range(10):
+    print(a)
+    a, b = b, a + b

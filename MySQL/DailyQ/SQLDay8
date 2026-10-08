@@ -29,6 +29,7 @@ SELECT NOW();
 
 - Table-Valued Functions (TVFs)
 
+
 4. oltp?
 
 - Online Transaction Processing, is a type of database system that executes real time, concurrent trasactions such as INSERT, UPDATE, DELETE, with millisecond response time.  

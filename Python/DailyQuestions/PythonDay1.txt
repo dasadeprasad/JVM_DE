@@ -1,7 +1,8 @@
 
 Q1. What is Python?
 Answer:
-Python is a high-level, interpreted, dynamically typed, general-purpose programming language. It is widely used in Data Engineering, AI, ML, automation, and web development.
+Python is a high-level, interpreted, dynamically typed, general-purpose programming language. It is widely used in Data Engineering, 
+AI, ML, automation, and web development.
 
 Example:
 
@@ -10,7 +11,8 @@ print(name)
 
 Q2. Python is an interpreted language. Explain.
 Answer:
-Python code is executed by the Python interpreter. In CPython, source code is first converted into bytecode, which is then executed by the Python Virtual Machine (PVM).
+Python code is executed by the Python interpreter. In CPython, source code is first converted into bytecode,
+ which is then executed by the Python Virtual Machine (PVM).
 
 Flow:
 
@@ -150,3 +152,10 @@ x = [1, 2, 3]
 del x
 
 Once the object is no longer referenced, its memory can be reclaimed
+
+
+
+
+
+
+
