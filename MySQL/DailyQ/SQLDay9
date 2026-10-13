@@ -1,11 +1,77 @@
 day 9
-1 .Name the different configuration files in Hadoop
+
+1 .Name the different configuration files in Hadoop.
+
+• core-site.xml: Defines core/global settings like I/O and the HDFS URL (fs.defaultFS).
+• hdfs-site.xml: Configures HDFS daemons, replication factors, and block sizes.
+• yarn-site.xml: Configures YARN NodeManagers and ResourceManagers.
+• mapred-site.xml: Specifies settings for MapReduce jobs running on YARN.
+• hadoop-env.sh: Sets environment variables, primarily JAVA_HOME.
+
 2. What are the various components of Apache HBase?
+
+• HMaster: Coordinates the cluster, monitors RegionServers, and handles schema changes.
+• HRegionServer: Manages data regions, handles read/write requests from clients.
+• HRegions: Sorted chunks of data tables split horizontally by row keys.
+• ZooKeeper: Maintains cluster state, coordinates HMaster election, and tracks node health.
+
+
+
 3.What is the syntax to run a MapReduce program?
+
+hadoop jar <path_to_jar> <main_class> <hdfs_input_path> <hdfs_output_path>
+
+
 4. What are the various schedulers in YARN?
+• FIFO Scheduler: Processes jobs sequentially in a first-in, first-out queue.
+• Capacity Scheduler: Allocates fixed cluster resource percentages to specific organizational queues.
+• Fair Scheduler: Dynamically reallocates resources so all active jobs get an equal share over time.
+
 5.What are the most common output formats in Hadoop?
+• TextOutputFormat: Default; writes data as line-oriented plain text key-value pairs.
+• SequenceFileOutputFormat: Writes binary key-value pairs; supports native compression.
+• MapFileOutputFormat: Writes a sorted SequenceFile with an index file for fast lookups.
+• NullOutputFormat: Discards all keys and values (writes nothing to HDFS).
+
 6.What is Apache Pig and why is it preferred over MapReduce?
- 7.What is a SequenceFile in Hadoop?
+• Definition: Apache Pig is a high-level platform that converts a SQL-like language called Pig Latin into MapReduce tasks.
+• Why Preferred: It replaces hundreds of lines of complex Java MapReduce code with a few concise lines, drastically reducing development and debugging time.
+
+7.What is a SequenceFile in Hadoop?
+A binary file format that stores sequential key-value pairs. It is primarily used to pack millions of small files into a single structured container, preventing HDFS NameNode memory overload.
+
 8.what is bucketing in hive?
+A data organization technique that divides data into a fixed number of files inside a table or partition directory using a hash function on a specific column (e.g., hashing user IDs into 16 buckets).
+
 9.what is partitioning in hive?
+A technique that splits a table into physical sub-directories based on the distinct values of a column (e.g., creating a separate folder for each specific date or country).
+
 10 difference between partitioning and bucketing?
+
+
+Partitioning --
+
+Storage Structure	
+Creates physical sub-directories.
+
+Best Column Type	
+Low cardinality (few unique values, e.g., Year).
+
+Count Control	
+Dynamic; depends on unique incoming data values.
+
+Main Benefit	
+Skips reading unrelated folders (Partition Pruning).
+
+
+Bucketing --
+
+Storage Structure
+Creates a fixed number of files inside a directory.
+
+High cardinality (many unique values, e.g., User_ID).
+
+Static; explicitly hardcoded by the user
+
+Optimizes table JOIN operations and data sampling.
+

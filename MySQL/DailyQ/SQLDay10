@@ -1,0 +1,79 @@
+Day10
+
+1.Write a Query to display odd records from student table?
+
+SELECT * FROM (
+    SELECT s.*, ROW_NUMBER() OVER (ORDER BY student_id) as row_num 
+    FROM student s
+) WHERE row_num % 2 <> 0;
+
+2.Difference between NVL and NVL2 functions?
+
+• NVL(expr1, replace_expr): Returns replace_expr only if expr1 is null. It takes two arguments.
+• NVL2(expr1, value_if_not_null, value_if_null): Returns value_if_not_null if expr1 has data, 
+and value_if_null if expr1 is null. It takes three arguments.
+
+3.What is a Subquery?
+A Subquery (or nested query) is a query embedded inside another SQL query WHERE, FROM, HAVING, or SELECT clause. 
+It executes first and passes its results to the main outer query.
+
+
+4.How to find duplicate records in SQL?
+
+SELECT column_name, COUNT(*) 
+FROM table_name 
+GROUP BY column_name 
+HAVING COUNT(*) > 1;
+
+5.What is Case WHEN in SQL?
+SELECT employee_name,
+       CASE WHEN salary > 100000 THEN 'High'
+            WHEN salary > 50000 THEN 'Medium'
+            ELSE 'Low' 
+       END as salary_tier
+FROM employees;
+
+6.How to find 2nd highest salary in SQL?
+SELECT MAX(salary) 
+FROM employees 
+WHERE salary < (SELECT MAX(salary) FROM employees);
+
+7.How to delete duplicate rows in SQL?
+
+WITH CTE AS (
+    SELECT *, ROW_NUMBER() OVER (PARTITION BY duplicate_column_name ORDER BY (SELECT NULL)) as row_num
+    FROM table_name
+)
+DELETE FROM CTE WHERE row_num > 1;
+
+
+8.How to drop a column in SQL?
+ALTER TABLE table_name DROP COLUMN column_name;
+
+
+9.Difference between COALESCE() & ISNULL().
+
+COALESCE()
+Accepts multiple arguments (COALESCE(val1, val2, ... valN)).
+Returns the first non-null value in the list.
+
+ISNULL()
+Accepts exactly two arguments (ISNULL(val1, replacement)).
+Returns the replacement value if the first argument is null
+
+10.How to delete duplicate records in SQL Server?
+WITH DuplicateCTE AS (
+    SELECT employee_id, 
+           ROW_NUMBER() OVER (PARTITION BY employee_id ORDER BY employee_id) as row_num
+    FROM employees
+)
+DELETE FROM DuplicateCTE WHERE row_num > 1;
+
+or
+
+DELETE FROM employees
+WHERE id NOT IN (
+    SELECT MIN(id)
+    FROM employees
+    GROUP BY employee_id
+);

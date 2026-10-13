@@ -153,6 +153,7 @@ print("Original list:", og_list)  # Output: [1, 2, 3, 4, 5]
 print("Cloned list using list():", cloned_list1)  # Output: [1, 2, 3, 4, 5]
 print("Cloned list using slicing:", cloned_list2)  # Output: [1, 2, 3, 4, 5]
 
+
 #Q10
 #Write a Python program to 
 #find the list of words that are longer than n from a given list of words.
