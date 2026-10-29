@@ -16,6 +16,7 @@ last_value(emp_id) over (order by emp_id) as"last_value",
 lead(emp_id) over (order by emp_id) as"lead",
 lag(emp_id) over (order by emp_id) as "lag" from emp3;
 
+
 -------- ntile ;
 
 select emp_id,emp_name,ntile(5) over (order by emp_id) as "GrpNo"from emp3;
@@ -23,6 +24,7 @@ select emp_id,emp_name,ntile(5) over (order by emp_id) as "GrpNo"from emp3;
 
 ###
 select * from car_data limit 10;
+
 
 SELECT 
     ID,

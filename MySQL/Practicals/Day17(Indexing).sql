@@ -19,7 +19,7 @@ comments varchar(90),fulltext(comments));
 create unique index myinx2 on emp4(email);
  show index from emp4;
 
---- spatial index
+--- partial index
 create table emp4 (empid int primary key, email varchar(100) ,
 position point not null ,spatial index myinx(position));
 
