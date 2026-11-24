@@ -38,17 +38,15 @@ def Transformation(df):
 
 
 #8.Reset Index
-  df=df.reset_index(drop=True)
-
+# Sort rows by customer_id (101, 102, 103, 104) and reset row numbers
+  df = df.sort_values(by="customer_id", ascending=True).reset_index(drop=True)
+  
   print("\nTransformation completed successfully!")
   print("\nCleaned Data:")
   print(df)
 
   #print("\nData Types:")
   #print(df.dtypes)
-
-# Sort rows by customer_id (101, 102, 103, 104) and reset row numbers
-#df = df.sort_values(by="customer_id", ascending=True).reset_index(drop=True)
 
   return df
 

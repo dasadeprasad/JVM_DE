@@ -26,7 +26,6 @@ def get_database_connection():
     return engine 
 
 
-
 if __name__ == "__main__":
  
     try:

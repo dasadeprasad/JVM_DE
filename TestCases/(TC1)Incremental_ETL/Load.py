@@ -9,6 +9,11 @@ def load_data(df, table_name="Customers"):
         print("No data to load.")
         return 0
 
+# Ensure DataFrame is sorted before converting to records
+#  Sort DataFrame by customer_id before loading
+    df = df.sort_values(by="customer_id", ascending=True).reset_index(drop=True)
+
+
 # 2. Create the target table if it does not exist
     create_table_sql = text(f"""
         CREATE TABLE IF NOT EXISTS {table_name}
@@ -23,6 +28,7 @@ def load_data(df, table_name="Customers"):
 
     
  # 3. Upsert query: Insert new rows, or update existing rows if newer
+
     upsert_sql = text(f"""
          INSERT INTO {table_name} (customer_id, customer_name, city, email, updated_at)
         VALUES (:customer_id, :customer_name, :city, :email, :updated_at) AS new
@@ -41,15 +47,20 @@ def load_data(df, table_name="Customers"):
 # 5. Connect and run the upsert inside one safe transaction
 
     engine = get_database_connection()
+    count_sql = text(f"SELECT COUNT(*) FROM {table_name}")
 
     with engine.begin() as conn:
         conn.execute(create_table_sql)
-        conn.execute(upsert_sql, records)    
+        before_count=conn.execute(count_sql).scalar()
 
+        conn.execute(upsert_sql, records)    
+        after_count=conn.execute(count_sql).scalar()
+
+    new_records = after_count - before_count    
 
  #6. sort the table by customer_id after upsert
-        conn.execute(text(f"ALTER TABLE {table_name} ORDER BY customer_id;"))
+        #conn.execute(text(f"ALTER TABLE {table_name} ORDER BY customer_id;"))
 
        
-    print(f"Upsert complete: {len(records)} record(s) processed in '{table_name}'.")
-    return len(records)
+    print(f"Upsert complete: {new_records} record(s) processed in '{table_name}'.")
+    return new_records
