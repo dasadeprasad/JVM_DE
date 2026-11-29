@@ -10,6 +10,3 @@
    Tasks:    
    - Use CASE or GROUP_CONCAT to pivot data.    
    - Aggregate the data by time period (e.g., monthly sales) and product category. 
-
-
-    
