@@ -9,11 +9,3 @@
  Tasks:    
  - Calculate recency, frequency, and monetary value for each customer.    
  - Segment customers into different groups based on these metrics. 
-
----->
-
-
- RFM stands for:
-1. Recency (R): How recently did the customer make a purchase?
-2. Frequency (F): How many times did the customer purchase?
-3. Monetary (M): How much money did the customer spend?
