@@ -1,7 +1,10 @@
+-- TC17
+
 CREATE DATABASE multitenant_db;
 
 USE multitenant_db;
 
+-- Table Tenants
 CREATE TABLE tenants (
     tenant_id INT PRIMARY KEY AUTO_INCREMENT,
     tenant_name VARCHAR(100) NOT NULL,
@@ -15,6 +18,9 @@ VALUES
 ('Global Stores'),
 ('Tech Solutions');
 
+SELECT * from tenants;
+
+-- Table Customers
 CREATE TABLE customers (
     customer_id INT AUTO_INCREMENT,
     tenant_id INT NOT NULL,
@@ -47,18 +53,17 @@ VALUES
 
 (4, 'David Miller', 'david@techsolutions.com');
 
+
+-- Table Products
 CREATE TABLE products (
     product_id INT AUTO_INCREMENT,
     tenant_id INT NOT NULL,
     product_name VARCHAR(100) NOT NULL,
     price DECIMAL(10,2) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-
     PRIMARY KEY (product_id),
-
     CONSTRAINT uq_product_tenant
         UNIQUE (tenant_id, product_id),
-
     CONSTRAINT fk_products_tenant
         FOREIGN KEY (tenant_id)
         REFERENCES tenants(tenant_id)
@@ -91,6 +96,9 @@ VALUES
 (4, 'RAM', 6000.00),
 (4, 'Network Switch', 20000.00);
 
+Select * from customers;
+
+-- Table Order
 CREATE TABLE orders (
     order_id INT AUTO_INCREMENT,
     tenant_id INT NOT NULL,
@@ -173,11 +181,13 @@ LEFT JOIN orders o
 WHERE c.tenant_id = 1
 GROUP BY c.customer_id, c.customer_name;
 
+-- Inserting
 INSERT INTO orders
 (tenant_id, customer_id, order_date, total_amount)
 VALUES
 (1, 1, '2026-11-18', 2500.00);
 
+-- Error while adding Tenant id
 INSERT INTO orders
 (tenant_id, customer_id, order_date, total_amount)
 VALUES
@@ -188,10 +198,12 @@ SET email = 'updated@abc.com'
 WHERE customer_id = 1
   AND tenant_id = 1;
 
+-- error as it has foreign key
 DELETE FROM customers
 WHERE customer_id = 3
   AND tenant_id = 1;
 
+-- Creating index
 CREATE INDEX idx_orders_tenant_date
 ON orders (tenant_id, order_date);
 
@@ -201,7 +213,7 @@ ON customers (tenant_id, customer_name);
 CREATE INDEX idx_products_tenant_name
 ON products (tenant_id, product_name);
 
-EXPLAIN
+EXPLAIN 
 SELECT *
 FROM orders
 WHERE tenant_id = 1

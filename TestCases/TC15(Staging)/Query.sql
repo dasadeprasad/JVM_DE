@@ -160,7 +160,7 @@ DO
 
 
 
----------------------- trying with adding
+---------------------- trying and verifying by inserting data
 
 INSERT INTO staging_db.customers
 (customer_name, city)
