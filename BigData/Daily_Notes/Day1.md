@@ -24,18 +24,18 @@ Hadoop is used because it provides:
 
 
 4.Name some of the important tools useful for Big Data analytics.
-Tool	Purpose
-Hadoop	Distributed data storage and processing
-HDFS	Stores large datasets
+Tool	      Purpose
+Hadoop	    Distributed data storage and processing
+HDFS	    Stores large datasets
 MapReduce	Processes large datasets
-YARN	Resource management
-Hive	SQL-based data querying
-Pig	Data transformation
-HBase	NoSQL database
-Spark	Fast data processing
-Kafka	Real-time data streaming
-Sqoop	Transfers data between RDBMS and Hadoop
-Flume	Collects log data
+YARN	    Resource management
+Hive	    SQL-based data querying
+Pig	Data    transformation
+HBase	    NoSQL database
+Spark	    Fast data processing
+Kafka	    Real-time data streaming
+Sqoop	    Transfers data between RDBMS and Hadoop
+Flume	    Collects log data
 
 
 5.What are the five ‘V’s of Big Data?
@@ -57,16 +57,16 @@ The five V's describe the major characteristics of Big Data.
 The Hadoop Ecosystem is a collection of tools and technologies used to store, process, manage and analyze Big Data.
 
 Important components:
-Component	Function
-HDFS	Distributed file storage
+Component	 Function
+HDFS	    Distributed file storage
 MapReduce	Distributed data processing
-YARN	Resource management
-Hive	SQL-based querying
-Pig	Data processing
-HBase	NoSQL database
-Sqoop	Database data transfer
-Flume	Log data collection
-Oozie	Workflow scheduling
+YARN	    Resource management
+Hive	    SQL-based querying
+Pig	Data    processing
+HBase	    NoSQL database
+Sqoop	    Database data transfer
+Flume	    Log data collection
+Oozie	    Workflow scheduling
 
 
 7.What is Hadoop Streaming?
