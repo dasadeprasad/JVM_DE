@@ -23,6 +23,7 @@ Main difference:
 BETWEEN -> used for a range of values.
 IN -> used for a list of specific values.
 
+
 4. What do you mean by Data Definition Language (DDL)?
 DDL stands for Data Definition Language. It is used to create and modify the structure of database objects such as tables.
 Common DDL commands:
@@ -62,8 +63,10 @@ Example:
 student_id -> Primary Key
 email -> UNIQUE
 
+
 7. What is a View in SQL?
-A View is a virtual table based on the result of an SQL query. It does not normally store the actual data separately; it displays data from one or more underlying tables.
+A View is a virtual table based on the result of an SQL query. 
+It does not normally store the actual data separately; it displays data from one or more underlying tables.
 
 Example:
 CREATE VIEW student_view AS
@@ -73,8 +76,10 @@ FROM students;
 We can use the view like a table:
 SELECT * FROM student_view;
 
+
 8. What do you mean by Foreign Key?
-A Foreign Key is a column or group of columns that creates a relationship between two tables. It usually refers to the Primary Key or a UNIQUE key in another table.
+A Foreign Key is a column or group of columns that creates a relationship between two tables. 
+It usually refers to the Primary Key or a UNIQUE key in another table.
 
 Example:
 Students table:

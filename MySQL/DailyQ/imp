@@ -1,0 +1,96 @@
+What is a View in SQL?
+A View is a virtual table based on the result of an SQL query. 
+It does not normally store the actual data separately; it displays data from one or more underlying tables.
+
+Example:
+CREATE VIEW student_view AS
+SELECT student_id, name
+FROM students;
+
+We can use the view like a table:
+SELECT * FROM student_view;
+
+
+
+What is Normalization?
+Normalization is the process of organizing data in a database to reduce data duplication and improve data consistency.
+
+Common normal forms:
+1NF - Atomic values and no repeating groups.
+2NF - 1NF + no partial dependency on a composite key.
+3NF - 2NF + no transitive dependency.
+
+Example:
+Instead of storing the same department information repeatedly in a student table, we can create a separate department table and connect it using a foreign key.
+
+10. What is Denormalization?
+Denormalization is the process of intentionally combining or duplicating data in tables to reduce the number of joins and improve read/query performance.
+
+Example:
+Instead of getting student and department details from two separate tables using a JOIN, some commonly required department information may be stored directly in the student table.
+
+Main difference:
+Normalization -> reduces data duplication and improves data consistency.
+Denormalization -> may increase duplication but can improve read performance.
+
+
+Difference Between DELETE and DROP.
+Feature                 	DELETE	                            DROP
+Command Type	Data Manipulation Language (DML)	    Data Definition Language (DDL)
+Target	   Removes specific or all rows from a table.	Removes the entire table structure and data.
+Structure	The table structure remains intact.    	    The table completely ceases to exist.
+Rollback	Can be rolled back if used inside a transaction.	Cannot be rolled back.
+
+
+Difference Between TRUNCATE and DELETE.
+Feature	                TRUNCATE	                                DELETE
+Command Type	Data Definition Language (DDL)	        Data Manipulation Language (DML)
+Speed	Faster; deallocates data pages directly.    	Slower; deletes rows one by one.
+Filtering	Cannot use a WHERE clause (removes everything).	Can use a WHERE clause to filter rows.
+Log Space	Uses minimal log space.	                 Uses significant log space (logs each row deletion).
+
+
+
+ What is a Cursor?
+A cursor is a database object that acts as a pointer to a specific row within a query result set.
+ It allows developers to process a multi-row query result line-by-line rather than all at once. 
+ Cursors can be implicit (automatically reated by the database) or 
+ explicit (defined manually by the programmer to control data manipulation).
+
+
+
+10.what is the difference betweenv where clause and having?
+
+WHERE	
+Filters rows	
+Used before GROUP BY	
+Generally used with individual rows	Generally 
+Cannot normally filter using aggregate result	
+
+HAVING--
+Filters groups
+Used after GROUP BY
+used with aggregate functions
+Can filter aggregate results
+
+
+WHERE → filters rows
+GROUP BY → creates groups
+HAVING → filters groups
+
+
+.What is a Subquery? What are its types?
+A Subquery is a query nested inside another SQL statement (such as a SELECT, INSERT, UPDATE, or DELETE).
+
+• Scalar Subquery: Returns exactly one value (one row and one column).
+• Multi-Row Subquery: Returns a list of values in a single column (used with operators like IN, ANY, ALL).
+• Correlated Subquery: References columns from the outer query, executing once for every row processed by the outer query.
+
+
+
+7.What are some common clauses used with SELECT query in SQL?
+
+• WHERE: Filters rows based on specific conditions before grouping.
+• GROUP BY: Groups rows that share the same values into summary rows.
+• HAVING: Filters summarized groups after a GROUP BY has been applied.
+• ORDER BY: Sorts the final result set in ascending or descending order.

@@ -5,9 +5,11 @@ COMMIT;
 2.ROLLBACK
 ROLLBACK;
 
-3.SAVEPOINT
 
+3.SAVEPOINT
 SAVEPOINT savepoint_name;
+
+
 
 4.SQL Arithmetic Operators
 
@@ -27,6 +29,8 @@ SELECT employee_id, employee_name, salary,
        salary / 100 AS "salary / 100"
 FROM addition;
 
+
+
 5.SQL Comparison Operators:
 
 SELECT product_name, price 
@@ -40,6 +44,8 @@ WHERE order_date > '2026-01-01';
 
 WHERE age < 21
 WHERE salary > 50000
+
+
 
 6.round function 
 

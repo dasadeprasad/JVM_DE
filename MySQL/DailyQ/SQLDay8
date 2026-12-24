@@ -38,6 +38,7 @@ SELECT NOW();
 
 -  (OLAP) is a technology that organizes large business databases to perform complex, multi-dimensional queries and trend analysis at high speeds.
 
+
 6. What are the differences between OLTP and OLAP?
 
 - OTLP
@@ -52,17 +53,21 @@ SELECT NOW();
     - Column-oriented
     - Seconds to minutes across large scans.
 
+
 7. What is Collation?
 
 - a set of rules that determines how character data (strings) is sorted and compared within a database
+
 
 8. What is a Stored Procedure?
 
 - a prepared batch of SQL statements grouped together into a single, reusable database object
 
+
 9. What is a Recursive Stored Procedure?
 
 -  in SQL. A recursive stored procedure is a procedure that calls itself directly or indirectly until it meets a specific boundary or termination condition
+
 
 10. How to create empty tables with the same structure as another table?
 

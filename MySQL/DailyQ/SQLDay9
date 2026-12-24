@@ -8,6 +8,7 @@ day 9
 • mapred-site.xml: Specifies settings for MapReduce jobs running on YARN.
 • hadoop-env.sh: Sets environment variables, primarily JAVA_HOME.
 
+
 2. What are the various components of Apache HBase?
 
 • HMaster: Coordinates the cluster, monitors RegionServers, and handles schema changes.
@@ -33,18 +34,23 @@ hadoop jar <path_to_jar> <main_class> <hdfs_input_path> <hdfs_output_path>
 • MapFileOutputFormat: Writes a sorted SequenceFile with an index file for fast lookups.
 • NullOutputFormat: Discards all keys and values (writes nothing to HDFS).
 
+
 6.What is Apache Pig and why is it preferred over MapReduce?
 • Definition: Apache Pig is a high-level platform that converts a SQL-like language called Pig Latin into MapReduce tasks.
 • Why Preferred: It replaces hundreds of lines of complex Java MapReduce code with a few concise lines, drastically reducing development and debugging time.
 
+
 7.What is a SequenceFile in Hadoop?
 A binary file format that stores sequential key-value pairs. It is primarily used to pack millions of small files into a single structured container, preventing HDFS NameNode memory overload.
+
 
 8.what is bucketing in hive?
 A data organization technique that divides data into a fixed number of files inside a table or partition directory using a hash function on a specific column (e.g., hashing user IDs into 16 buckets).
 
+
 9.what is partitioning in hive?
 A technique that splits a table into physical sub-directories based on the distinct values of a column (e.g., creating a separate folder for each specific date or country).
+
 
 10 difference between partitioning and bucketing?
 

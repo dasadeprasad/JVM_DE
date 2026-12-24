@@ -2,10 +2,10 @@ Day10
 
 1.Write a Query to display odd records from student table?
 
-SELECT * FROM (
-    SELECT s.*, ROW_NUMBER() OVER (ORDER BY student_id) as row_num 
-    FROM student s
-) WHERE row_num % 2 <> 0;
+SELECT * FROM 
+( SELECT s.*, ROW_NUMBER() OVER (ORDER BY student_id) as row_num 
+    FROM student s)
+ WHERE row_num % 2 <> 0;
 
 2.Difference between NVL and NVL2 functions?
 
@@ -33,10 +33,12 @@ SELECT employee_name,
        END as salary_tier
 FROM employees;
 
+
 6.How to find 2nd highest salary in SQL?
 SELECT MAX(salary) 
 FROM employees 
 WHERE salary < (SELECT MAX(salary) FROM employees);
+
 
 7.How to delete duplicate rows in SQL?
 
@@ -49,6 +51,7 @@ DELETE FROM CTE WHERE row_num > 1;
 
 8.How to drop a column in SQL?
 ALTER TABLE table_name DROP COLUMN column_name;
+
 
 
 9.Difference between COALESCE() & ISNULL().

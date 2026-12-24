@@ -84,7 +84,7 @@ FROM Student
 GROUP BY dept_id
 HAVING COUNT(*) > 5;
 
-10.what is the difference betweenvwhere clause and having?
+10.what is the difference betweenv where clause and having?
 
 WHERE	
 Filters rows	
